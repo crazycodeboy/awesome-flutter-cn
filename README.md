@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://stackoverflow.com/questions/tagged/flutter?sort=votes"><img alt="StackOverflow" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.stackexchange.com%2F2.3%2Ftags%2Fflutter%2Finfo%3Fsite%3Dstackoverflow&amp;query=%24.items%5B0%5D.count&amp;label=StackOverflow&amp;color=orange"></a>
   <a href="https://github.com/search?q=flutter+language%3Adart&amp;type=Repositories"><img alt="Repos" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fsearch%2Frepositories%3Fq%3Dflutter%2Blanguage%253Adart%26per_page%3D1&amp;query=%24.total_count&amp;label=Repos&amp;color=brightgreen"></a>
-  <a href="#目录"><img alt="Items" src="https://img.shields.io/badge/Items-397-lightgrey.svg" title="397 处资源入口，包含专题、源码导读与历史参考"></a>
+  <a href="#目录"><img alt="Items" src="https://img.shields.io/badge/Items-429-lightgrey.svg" title="429 处资源入口，包含教程选读、专题、源码导读与历史参考"></a>
   <a href="https://github.com/sindresorhus/awesome"><img alt="Awesome" src="docs/assets/awesome.svg"></a>
   <a href="#致谢"><img alt="Say Thanks" src="docs/assets/say-thanks.svg"></a>
 </p>
@@ -56,6 +56,7 @@
 | 接手旧项目 | [历史参考 82 项](docs/history.md) · [12 组替代包](docs/migration.md) · [3 个开源项目复现](docs/migration.md#在真实项目里试一次) · [命令行与源码](tools/pubcheck/) |
 | 迁移旧版分享功能 | [把 share 换成 share_plus](docs/migration.md#从-share-迁到-share_plus) |
 | 第一次写 Flutter | [搭环境和写第一个应用](#教程) · [组件示例](#演示) |
+| 列表换序后，勾选跑到了另一行 | [用 Key 解决错位](docs/reading.md#列表换序后勾选跑到了另一行) · [30 项教程选读](docs/reading.md) |
 | 给原生 App 加一页 Flutter | [Android 与 iOS 接入步骤、官方示例和验收清单](docs/add-to-app.md) |
 | 做预约或排班 | [选日期、排多列日程、写入系统日历](#日历) |
 | 给新项目选库 | [导航与深链](#导航) · [状态管理](#状态管理) · [本地数据库](#本地数据库) · [扫码](#扫码器) |
@@ -70,6 +71,8 @@
 <img src="docs/assets/flutter-china-develope-qrcode-0.jpg" width="540" alt="Flutter 中国开发者 QQ 交流群，左侧为 1 群，右侧为 2 群">
 
 ## 目录
+
+[教程选读](docs/reading.md)　[布局与滚动](docs/reading.md#布局与滚动) · [状态与重建](docs/reading.md#状态与重建) · [手势与动画](docs/reading.md#手势与动画) · [渲染与性能](docs/reading.md#渲染与性能) · [视频与播客](docs/reading.md#视频与播客)
 
 [选型对照](docs/selection.md) · [专题](docs/topics.md) · [历史参考](docs/history.md) · [文章](#文章) · [中文专栏](#中文专栏) · [实战课程](#实战课程) · [视频](#视频) · [组件](#组件) · [模板](#模板) · [插件](#插件) · [框架](#框架) · [实验性](#实验性) · [引擎](#引擎) · [游戏引擎](#游戏引擎) · [开源 App](#开源app) · [实用工具](#实用工具) · [书籍](#书籍) · [博客](#博客) · [附加](#附加) · [社区](#社区) · [投稿](CONTRIBUTING.md)
 
@@ -115,6 +118,8 @@
 
 ### 进阶
 
+列表里的按钮点不到，先看[谁赢了手势竞争](docs/reading.md#手势与动画)。滚动掉帧时，试试[把一帧拆开看](docs/reading.md#渲染与性能)。
+
 - [应用架构](https://docs.flutter.dev/app-architecture) - 理解数据流和职责分界，再选[状态管理](#状态管理)方案。
 - [给原生项目接入 Flutter](docs/add-to-app.md) - 从订单列表打开详情页，检查参数、返回和页面复用。
 - [使用包和插件](https://docs.flutter.dev/packages-and-plugins/using-packages) - 查依赖版本、导入方式与平台配置。
@@ -132,6 +137,8 @@
 原携程网课程入口目前指向同一讲师的 Flutter 零基础进阶课。课程示例对应录制时的工具链，升级前请先看[依赖迁移清单](docs/migration.md)。
 
 ### 免费技术讲解
+
+[三个短视频](docs/reading.md#视频与播客)分别讲如何展示消息、发送消息和保留每一行的状态。
 
 - [Flutter 官方视频索引](https://docs.flutter.dev/resources/videos) - 按组件、开发技巧和技术主题找演示。
 - [Boring Show](https://www.youtube.com/watch?v=CPmN4-i9zC8&list=PLOU2XLYxmsIK0r_D-zWcmJ1plIcDNnRkK) - 与Flutter团队一起探索的视频系列。
@@ -539,6 +546,8 @@
 
 ## 开源App
 
+- [It's All Widgets · 开源应用](https://itsallwidgets.com/open-source) - 按应用场景找可读源码的项目。复用前先核对具体仓库的许可和依赖。
+
 ### 动画与交互
 
 - [History Of Everything](https://github.com/2d-inc/HistoryOfEverything) - 人类历史的动画垂直时间线，由 2D, Inc 开发。
@@ -636,6 +645,7 @@
 
 ## 社区
 
+- [Flutter Dev Discord](https://discord.com/invite/N7Yshp4) - Flutter 官网列出的英文开发者社区。提问时附上最小示例和 SDK 版本，先去掉密钥与个人信息。
 - [Flutter 社区](https://flutter.dev/community) · [Flutter Community 插件](https://github.com/fluttercommunity) · [OpenFlutter](https://github.com/OpenFlutter) · [r/FlutterDev](https://www.reddit.com/r/FlutterDev/)
 - Flutter 中国开发者 QQ 交流群，1 群 `860708630`，2 群 `187818932`。[查看原群二维码](#开发者交流群)。
 - 遇到失效链接、过时依赖或推广跳转，请[报告问题](https://github.com/crazycodeboy/awesome-flutter-cn/issues/new)。推荐资源前请先读[投稿规则](CONTRIBUTING.md)。
