@@ -91,9 +91,11 @@ checkBadge(section('## 致谢', '## MIT Licensed'), 'Say Thanks',
 requireText(section('### 演示', '### UI'), '1Xdsp92.gif', '/gif/reply.gif', '1_Start.gif');
 requireText(intro, '860708630', '187818932', 'src="docs/assets/flutter-china-develope-qrcode-0.jpg"',
   course(672, 5, 'github'));
-requireText(articles, course(672, 5, 'devio'), course(487, 3, 'github'), course(321, 3, 'github'),
+const flutterIntro = '[Flutter 零基础极速入门到进阶实战]' + course(741, 3, 'github');
+requireText(articles, course(672, 5, 'devio'), course(487, 3, 'github'), flutterIntro,
   '[Flutter技术专栏](https://www.devio.org/tags/#Flutter)');
-requireText(videos, course(672, 5, 'devio'), course(321, 3, 'github'));
+requireText(videos, course(672, 5, 'devio'), flutterIntro);
+assert.doesNotMatch(home, /[?&]cid=321\b|\/class\/(?:chapter\/)?321\.html|携程网/, '旧版 Flutter 课程已满，请使用在售课程 741');
 
 const posts = [
   ['Flutter 3.7更新详解', '334835'],

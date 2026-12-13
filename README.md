@@ -110,7 +110,7 @@
 
 * [ChatGPT + Flutter快速开发多端聊天机器人App](https://api.geekailab.com/ss/u?cid=672&aid=5&platform=devio) - 整合ChatGPT与Flutter高级技术，手把手带你从0到1开发一款可运行在多端的聊天机器人App，帮助你抓住机遇，快速具备AI运用能力，成为移动端领域的AI高手![new](docs/assets/ico_new.gif)。
 * [Flutter高级进阶实战 仿哔哩哔哩APP](https://api.geekailab.com/ss/u?cid=487&aid=3&platform=github) - 一次性深度掌握Flutter高阶技能+商业级复杂项目架构设计与开发方案
-* [Flutter从入门到进阶](https://api.geekailab.com/ss/u?cid=321&aid=3&platform=github) - 解锁Flutter开发新姿势，一网打尽Flutter核心技术。
+* [Flutter 零基础极速入门到进阶实战](https://api.geekailab.com/ss/u?cid=741&aid=3&platform=github) - 从 Dart 基础学起，用 Widget 搭建页面，再用路由串起多个页面。
 
 ### 版本更新与技术文章
 
@@ -152,9 +152,9 @@
 ### CrazyCodeBoy 实战视频
 
 * [ChatGPT + Flutter快速开发多端聊天机器人App](https://api.geekailab.com/ss/u?cid=672&aid=5&platform=devio) - 整合ChatGPT与Flutter高级技术，手把手带你从0到1开发一款可运行在多端的聊天机器人App，帮助你抓住机遇，快速具备AI运用能力，成为移动端领域的AI高手![new](docs/assets/ico_new.gif)。
-* [Flutter从入门到进阶实战携程网App](https://api.geekailab.com/ss/u?cid=321&aid=3&platform=github) - 一门涵盖入门 -> 进阶 -> 实战 -> 拔高拓展的视频教程。
+* [Flutter 零基础极速入门到进阶实战](https://api.geekailab.com/ss/u?cid=741&aid=3&platform=github) - 适合初学者跟着视频练习 Dart、布局和页面导航。
 
-原携程网课程入口目前指向同一讲师的 Flutter 零基础进阶课。课程示例对应录制时的工具链，升级前请先看[依赖迁移清单](docs/migration.md)。
+课程示例对应录制时的工具链，升级前请先看[依赖迁移清单](docs/migration.md)。
 
 ### 免费技术讲解
 
