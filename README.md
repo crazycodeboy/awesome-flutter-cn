@@ -39,20 +39,24 @@
 
 </details>
 
-[12 组替代方案](docs/migration.md#12-组停用包迁移清单) · [3 个真实项目](docs/migration.md#在真实项目里试一次) · [工具源码](tools/pubcheck/)
-
-## CrazyCodeBoy 的 Flutter 实战笔记
-
-**[写在开发依赖里的包，能直接删吗？](docs/field-notes.md#开发依赖)** 在 Taskist 里，设置页用 `share` 分享内容，新增清单页用 `connectivity` 判断网络。两个包都放在了开发依赖里。
-
-- [连上 Wi-Fi，为什么还会超时？](docs/field-notes.md#网络超时) · 用纯 Dart 模拟迟到的响应
-- [AI 对话断线重试会发两遍吗？](docs/field-notes.md#对话重试) · [运行示例](examples/streaming_chat/)，本地模拟回复，无需密钥
-- [什么时候需要共享状态？](docs/field-notes.md#状态管理) · 从聊天页的停止按钮看状态归属
-- [数据库迁移为什么要检查两个包？](docs/field-notes.md#数据库迁移) · 一起核对运行库与代码生成器
-
-[阅读全部笔记](docs/field-notes.md) · [换头像要读整个相册吗？](docs/selection.md#相册和权限) · [旧项目迁移](docs/migration.md)
+[12 组替代方案](docs/migration.md#12-组停用包迁移清单) · [3 个真实项目](docs/migration.md#在真实项目里试一次) · [开发依赖能直接删吗？](docs/field-notes.md#开发依赖) · [工具源码](tools/pubcheck/)
 
 想看新包实测和旧项目迁移案例？到 [@crazycodeboy 的主页](https://github.com/crazycodeboy) 点 **Follow**。在仓库顶部点 **Star** 收藏清单。
+
+## 按需求找资源
+
+| 你想做什么 | 从这里开始 |
+| --- | --- |
+| 开发 AI 对话 | [运行本地示例](examples/streaming_chat/)（无需密钥） · [断线重试会发两遍吗？](docs/field-notes.md#对话重试) · [接入模型](examples/streaming_chat/#接入真实服务) |
+| 两个包都能做，该选哪个 | [路由、相册、动效、音频与测试对照](docs/selection.md) · [17 个专题项目](docs/topics.md) |
+| 接手旧项目 | [历史参考 82 项](docs/history.md) · [12 组替代包](docs/migration.md) · [3 个开源项目复现](docs/migration.md#在真实项目里试一次) · [命令行与源码](tools/pubcheck/) |
+| 迁移旧版分享功能 | [把 share 换成 share_plus](docs/migration.md#从-share-迁到-share_plus) |
+| 第一次写 Flutter | [搭环境和写第一个应用](#教程) · [组件示例](#演示) |
+| 列表换序后，勾选跑到了另一行 | [用 Key 解决错位](docs/reading.md#列表换序后勾选跑到了另一行) · [30 项教程选读](docs/reading.md) |
+| 给原生 App 加一页 Flutter | [Android 与 iOS 接入步骤、官方示例和验收清单](docs/add-to-app.md) |
+| 做预约或排班 | [选日期、排多列日程、写入系统日历](#日历) |
+| 给新项目选库 | [导航与深链](#导航) · [状态管理](#状态管理) · [本地数据库](#本地数据库) · [扫码](#扫码器) |
+| 看完整项目 | [读书、日记与打卡源码导读](docs/apps.md) · [开源 App](#开源app) · [开源游戏](#开源游戏) · [开发工具](#实用工具) |
 
 # Awesome Flutter 中文精选
 
@@ -64,21 +68,6 @@
 
 >[⭐整合ChatGPT与Flutter高级技术，手把手带你从0到1开发一款可运行在多端的聊天机器人App，帮助你抓住机遇，快速具备AI运用能力，成为移动端领域的AI高手👏](https://api.geekailab.com/ss/u?cid=672&aid=5&platform=github)
 
-## 按需求找资源
-
-| 你想做什么 | 从这里开始 |
-| --- | --- |
-| 给 AI 对话接入模型 | [处理半个汉字、取消订阅和重复回复](examples/streaming_chat/#接入真实服务) |
-| 两个包都能做，该选哪个 | [路由、相册、动效、音频与测试对照](docs/selection.md) · [17 个专题项目](docs/topics.md) |
-| 接手旧项目 | [历史参考 82 项](docs/history.md) · [12 组替代包](docs/migration.md) · [3 个开源项目复现](docs/migration.md#在真实项目里试一次) · [命令行与源码](tools/pubcheck/) |
-| 迁移旧版分享功能 | [把 share 换成 share_plus](docs/migration.md#从-share-迁到-share_plus) |
-| 第一次写 Flutter | [搭环境和写第一个应用](#教程) · [组件示例](#演示) |
-| 列表换序后，勾选跑到了另一行 | [用 Key 解决错位](docs/reading.md#列表换序后勾选跑到了另一行) · [30 项教程选读](docs/reading.md) |
-| 给原生 App 加一页 Flutter | [Android 与 iOS 接入步骤、官方示例和验收清单](docs/add-to-app.md) |
-| 做预约或排班 | [选日期、排多列日程、写入系统日历](#日历) |
-| 给新项目选库 | [导航与深链](#导航) · [状态管理](#状态管理) · [本地数据库](#本地数据库) · [扫码](#扫码器) |
-| 看完整项目 | [读书、日记与打卡源码导读](docs/apps.md) · [开源 App](#开源app) · [开源游戏](#开源游戏) · [开发工具](#实用工具) |
-
 ## 开发者交流群
 
 **欢迎加入：**
@@ -89,7 +78,7 @@
 
 ## 目录
 
-[Flutter 依赖体检](#flutter-依赖体检) · [CrazyCodeBoy 的 Flutter 实战笔记](docs/field-notes.md) · [AI 对话示例](examples/streaming_chat/)
+[Flutter 依赖体检](#flutter-依赖体检) · [旧项目迁移](docs/migration.md) · [CrazyCodeBoy 的 Flutter 实战笔记](docs/field-notes.md) · [AI 对话示例](examples/streaming_chat/)
 
 [教程选读](docs/reading.md)　[布局与滚动](docs/reading.md#布局与滚动) · [状态与重建](docs/reading.md#状态与重建) · [手势与动画](docs/reading.md#手势与动画) · [渲染与性能](docs/reading.md#渲染与性能) · [视频与播客](docs/reading.md#视频与播客)
 
@@ -102,6 +91,7 @@
 ### 中文专栏
 
 * [Flutter技术专栏](https://www.devio.org/tags/#Flutter)![ new](docs/assets/ico_new.gif)
+* [CrazyCodeBoy 的 Flutter 实战笔记](docs/field-notes.md) - 从真实项目和可运行示例中，学习如何排查依赖、处理重试和验证数据迁移。
 
 ### 实战课程
 
@@ -297,7 +287,7 @@
 #### 图片选择器
 
 - [photo_manager](https://pub.dev/packages/photo_manager) - 定制相册、分页加载缩略图。[和 image_picker 对比](docs/selection.md#相册和权限)，重点检查部分授权。
-- [image_picker](https://pub.dev/packages/image_picker) - 从系统相册选图或用相机拍摄，注意权限与取消操作。
+- [image_picker](https://pub.dev/packages/image_picker) - 从系统相册选图或用相机拍摄，注意权限与取消操作。[换头像要读整个相册吗？](docs/selection.md#相册和权限)
 - [微信资产选择器](https://github.com/fluttercandies/flutter_wechat_assets_picker) - 微信风格的资产选择器，支持多个资产，由 Alex Li 制作。
 
 ### 地图
@@ -440,7 +430,7 @@
 - [webview_flutter](https://pub.dev/packages/webview_flutter) - 在 Android、iOS 和 macOS 嵌入 WebView。旧插件迁移前先检查控制器和页面回调。
 - [Location](https://github.com/Lyokone/flutterlocation) - 位置服务，提供位置，以及连续位置的回调，由 Lyokone 提供。
 - [battery_plus](https://pub.dev/packages/battery_plus) - 检查设备电量和充电状态。旧包 `battery` 已停用。
-- [connectivity_plus](https://pub.dev/packages/connectivity_plus) - 监听连接类型的变化，网络请求仍需处理超时和失败。
+- [connectivity_plus](https://pub.dev/packages/connectivity_plus) - 监听连接类型的变化，网络请求仍需处理超时和失败。[连上 Wi-Fi，为什么还会超时？](docs/field-notes.md#网络超时) 用纯 Dart 模拟迟到的响应。
 - [Local Notifications](https://github.com/MaikuB/flutter_local_notifications) - 用于显示本地通知的插件，由 Michael Bui 提供。
 - [device_calendar](https://pub.dev/packages/device_calendar) - 访问设备系统日历，读取或写入事件前先处理权限。
 - [UDID](https://github.com/GigaDroid/flutter_udid) - Leon Kukuk 的设备标识插件，使用前核对平台限制。
@@ -469,7 +459,7 @@
 ### 本地数据库
 
 - [Sqflite](https://github.com/tekartik/sqflite) - SQLite Flutter 插件，由 Alexandre Roux 开发。
-- [drift](https://pub.dev/packages/drift) - Simon Binder 的类型安全、响应式持久化方案。旧项目的 `moor`、生成器与后端需一起核对，见[迁移清单](docs/migration.md)。
+- [drift](https://pub.dev/packages/drift) - Simon Binder 的类型安全、响应式持久化方案。[从 `moor` 迁移时，为什么还要检查生成器？](docs/field-notes.md#数据库迁移) 后端和存储路径见[迁移清单](docs/migration.md)。
 
 ### 服务
 
@@ -481,6 +471,8 @@
 ### 状态管理
 
 先区分状态的生命周期。只在单个组件里切换按钮时，可以从 `setState` 开始。跨页面共享数据时，再考虑如何注入依赖、追踪变化与编写测试。
+
+[什么时候需要共享状态？](docs/field-notes.md#状态管理) 用聊天页的输入框、停止按钮和消息列表，判断哪些状态该留在页面内。
 
 - [BLoC](https://pub.dev/packages/flutter_bloc) - 通过 Cubit 或 Bloc 管理变化，让界面订阅状态。作者 Felix Angelov。
 - [MobX](https://github.com/mobxjs/mobx.dart) - 使用透明功能响应式编程（TFRP）来增强应用程序中的状态管理。从 Js/React 领域移植的 MobX。

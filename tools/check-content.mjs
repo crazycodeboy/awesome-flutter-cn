@@ -54,20 +54,34 @@ function checkBadge(block, alt, destination, src) {
   return new URL(url.replaceAll('&amp;', '&'), repository);
 }
 checkBadge(banner, 'Awesome Flutter 中文精选', repository, 'docs/assets/awesome-flutter.png');
-assert.equal(banner.replace(/<[^>]+>/g, '').trim(), 'Flutter 选型与实战',
-  '横幅下只保留标题，作者主页入口使用 Follow 徽标');
+assert.equal(banner.replace(/<[^>]+>/g, '').trim(), '',
+  '横幅下直接展示徽标，不重复添加标题或署名');
 assert.deepEqual([...banner.matchAll(/\shref="([^"]+)"/g)].map(m => m[1]), [repository],
   '横幅只链接本仓库');
-const column = '## CrazyCodeBoy 的 Flutter 实战笔记';
-const report = section('## Flutter 依赖体检', column);
+const report = section('## Flutter 依赖体检', '## 按需求找资源');
 requireText(report, '<details>', '<summary>', '</summary>', '</details>',
   'tools/pubcheck/fixtures/old.yaml', repository + '/releases/download/', '/flutter-pubcheck.html',
   'docs/migration.md#12-组停用包迁移清单');
+requireText(intro, '<a href="docs/field-notes.md">实战笔记</a>',
+  '想看新包实测和旧项目迁移案例？到 [@crazycodeboy 的主页](' + profile + ') 点 **Follow**。在仓库顶部点 **Star** 收藏清单。',
+  '如果您欣赏本篇内容📖，支持项目可见性，请给👍|⭐|👏');
+requireText(section('## 目录', '## 文章'), '[CrazyCodeBoy 的 Flutter 实战笔记](docs/field-notes.md)');
+assert(!lines.includes('## CrazyCodeBoy 的 Flutter 实战笔记'), '首页按场景链接实战笔记');
 const notes = read('docs/field-notes.md').toString('utf8').replaceAll('\r\n', '\n');
-requireText(notes, '../examples/network_retry.dart', '../examples/streaming_chat/', profile);
-for (const topic of ['开发依赖', '网络超时', '对话重试', '状态管理', '数据库迁移']) {
-  requireText(intro, 'docs/field-notes.md#' + topic + ')');
-  requireText(notes, '\n## ' + topic + '\n');
+requireText(notes.split('\n## ')[0], '[在 GitHub 关注 @crazycodeboy](' + profile + ')');
+requireText(notes, '# CrazyCodeBoy 的 Flutter 实战笔记', '../examples/network_retry.dart',
+  '../examples/streaming_chat/', '[@crazycodeboy 的 GitHub 主页](' + profile + ') 点 **Follow**');
+const entry = prefix => lines.find(line => line.startsWith(prefix)) ?? '';
+for (const [topic, context] of [
+  ['开发依赖', report],
+  ['对话重试', entry('| 开发 AI 对话 |')],
+  ['网络超时', entry('- [connectivity_plus]')],
+  ['数据库迁移', entry('- [drift]')],
+  ['状态管理', section('### 状态管理', '### Redux / ELM / 依赖注入')],
+]) {
+  requireText(context, '](docs/field-notes.md#' + topic + ')');
+  const chapter = notes.split('\n## ' + topic + '\n')[1]?.split('\n## ')[0];
+  assert(chapter?.includes('](' + profile + ')'), topic + ' 缺少章节或作者入口');
 }
 const followerURL = 'https://img.shields.io/github/followers/crazycodeboy';
 const follow = checkBadge(badges, 'Follow @crazycodeboy', profile, followerURL);
@@ -127,4 +141,4 @@ for (const [file, digest] of [
   requireText(home, path);
   assert.equal(createHash('sha256').update(read(path)).digest('hex'), digest, '原图发生变化 ' + file);
 }
-console.log('已核对首页标题、体检示例、实战笔记、横幅、三枚徽标、排名、页尾致谢、动图、文章、课程及来源参数、专栏、博客、工具、群号和原图。');
+console.log('已核对关注与收藏引导、体检示例、分类笔记、横幅、三枚徽标、排名、页尾致谢、动图、文章、课程及来源参数、专栏、博客、工具、群号和原图。');

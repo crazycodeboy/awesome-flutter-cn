@@ -29,6 +29,8 @@ git grep -n -E 'package:(share|connectivity)/' -- lib
 
 这里核对了固定提交的依赖声明和源码，未构建 Taskist。搜索没有命中时，还要查导出文件、生成代码和其他入口，再决定是否删除。可对照 [Dart 的依赖分类说明](https://dart.dev/tools/pub/dependencies#dev-dependencies)。
 
+[回到依赖体检](../README.md#flutter-依赖体检) · [在 GitHub 关注 @crazycodeboy](https://github.com/crazycodeboy)
+
 ## 网络超时
 
 ### 手机连着 Wi-Fi，为什么刷新还会失败？
@@ -50,6 +52,8 @@ dart run examples/network_retry.dart
 第二行用 [Future.timeout](https://api.dart.dev/dart-async/Future/timeout.html)结束等待，原来的请求仍可能完成。第三行用递增的请求序号，只允许最近一次刷新写回页面。试着删掉 `if (mine != _generation) return;` 再运行，第三项检查就能抓到旧内容覆盖新内容的问题。
 
 示例刻意用零时长触发第一次超时。真实项目应按请求场景设置等待时间。迁到 [connectivity_plus](https://pub.dev/packages/connectivity_plus) 时还要处理多个连接类型，保留接口失败和重试路径。
+
+[查看停用包迁移清单](migration.md#12-组停用包迁移清单) · [在 GitHub 关注 @crazycodeboy](https://github.com/crazycodeboy)
 
 ## 对话重试
 
@@ -76,6 +80,8 @@ flutter test test/conversation_test.dart --plain-name "断线保留部分内容"
 
 测试连续调用两次 `retry()`。回复源共调用两次，分别对应首次发送和一次重试。消息总数保持三条，包含欢迎语、问题、回答。真实服务端仍需自行处理重复请求和计费，客户端复用气泡只能保证这段界面的行为。
 
+[运行 AI 对话示例](../examples/streaming_chat/) · [在 GitHub 关注 @crazycodeboy](https://github.com/crazycodeboy)
+
 ## 状态管理
 
 ### 聊天页一定要接入全局状态管理吗？
@@ -91,6 +97,8 @@ flutter test test/conversation_test.dart --plain-name "断线保留部分内容"
 把需求改成「聊天页销毁后，其他页面仍能接收这条回复」。如果原页面还在导航栈里，切换页面不一定会触发销毁。要验证这个需求，就要让原页面真正退出并释放资源。此时可以把会话放到两个页面共同的上层，输入框仍留在页面内。再加一项测试，确认两个页面不会各自启动一条回复流。
 
 选库前先明确谁创建、谁监听、谁释放。延伸阅读见[服务注册和状态更新](selection.md#服务注册和状态更新)与 [Flutter 状态分类](https://docs.flutter.dev/data-and-backend/state-mgmt/ephemeral-vs-app)。
+
+[对比状态管理方案](../README.md#状态管理) · [在 GitHub 关注 @crazycodeboy](https://github.com/crazycodeboy)
 
 ## 数据库迁移
 

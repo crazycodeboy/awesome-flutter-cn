@@ -13,10 +13,10 @@
 | 项目与文件 | 命中的停用包 | 先检查什么 |
 | --- | --- | --- |
 | [阿里巴巴 flutter-go](https://github.com/alibaba/flutter-go/blob/a41b2124278e9f17d222ec1cea2ace3042be03f7/pubspec.yaml) | `share`、`package_info` | Dart 下限为 2.1，先评估空安全迁移，再测分享与版本展示 |
-| [Taskist](https://github.com/huextrat/Taskist/blob/032d2ed54f196da216d77efcb4f17d9b1c989b08/pubspec.yaml) | `share`、`connectivity` | 两个都在 `dev_dependencies`。先查业务代码里是否也有导入 |
+| [Taskist](https://github.com/huextrat/Taskist/blob/032d2ed54f196da216d77efcb4f17d9b1c989b08/pubspec.yaml) | `share`、`connectivity` | 两个都在 `dev_dependencies`，设置页和新增清单页仍在使用。[查看两处调用和排查命令](field-notes.md#开发依赖) |
 | [Spacex-Go](https://github.com/jesusrp98/spacex-go/blob/e797faead94125b1aee0ee750c9b0be53bac1d0d/pubspec.yaml) | `flutter_markdown` | 找一条带链接和代码块的内容，留好迁移前截图 |
 
-以上结果只描述表中提交的依赖声明。未运行这些 App，也没有验证替换后能否通过各平台构建。
+以上结果来自表中固定版本的依赖声明。另核对了 Taskist 的两处源码调用。未运行这些 App，也没有验证替换后能否通过各平台构建。
 
 ## 怎么判断 SDK 下限
 
@@ -31,7 +31,7 @@
 | 旧包 | pub.dev 建议的替代包 | 迁移后最容易漏掉的测试 |
 | --- | --- | --- |
 | [battery](https://pub.dev/packages/battery) | [battery_plus](https://pub.dev/packages/battery_plus) | 接通和拔掉电源，观察电量和状态事件 |
-| [connectivity](https://pub.dev/packages/connectivity) | [connectivity_plus](https://pub.dev/packages/connectivity_plus) | 多种连接并存、连上 Wi-Fi 却无法访问服务器 |
+| [connectivity](https://pub.dev/packages/connectivity) | [connectivity_plus](https://pub.dev/packages/connectivity_plus) | 多种连接并存、[连上 Wi-Fi 却无法访问服务器](field-notes.md#网络超时) |
 | [device_info](https://pub.dev/packages/device_info) | [device_info_plus](https://pub.dev/packages/device_info_plus) | 各平台字段差异、缺失字段的展示 |
 | [package_info](https://pub.dev/packages/package_info) | [package_info_plus](https://pub.dev/packages/package_info_plus) | 发布包的版本号和构建号 |
 | [share](https://pub.dev/packages/share) | [share_plus](https://pub.dev/packages/share_plus) | 文本、文件、取消分享和平板弹窗位置 |
@@ -39,7 +39,7 @@
 | [android_alarm_manager](https://pub.dev/packages/android_alarm_manager) | [android_alarm_manager_plus](https://pub.dev/packages/android_alarm_manager_plus) | 后台回调和精确闹钟权限被拒的情况 |
 | [firebase_admob](https://pub.dev/packages/firebase_admob) | [google_mobile_ads](https://pub.dev/packages/google_mobile_ads) | 用测试广告单元检查加载、失败和释放 |
 | [flutter_markdown](https://pub.dev/packages/flutter_markdown) | [flutter_markdown_plus](https://pub.dev/packages/flutter_markdown_plus) | 代码块、表格、可点击链接的渲染 |
-| [moor](https://pub.dev/packages/moor) | [drift](https://pub.dev/packages/drift) | 用旧数据库副本验证升级和读取 |
+| [moor](https://pub.dev/packages/moor) | [drift](https://pub.dev/packages/drift) | [用旧数据库副本验证升级和读取](field-notes.md#数据库迁移) |
 | [moor_generator](https://pub.dev/packages/moor_generator) | [drift_dev](https://pub.dev/packages/drift_dev) | 与运行时一起升级并检查生成文件的差异 |
 | [moor_flutter](https://pub.dev/packages/moor_flutter) | [drift_sqflite](https://pub.dev/packages/drift_sqflite) | 沿用 sqflite 后端时检查路径，防止打开空库 |
 
