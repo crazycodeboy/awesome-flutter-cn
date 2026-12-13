@@ -1,0 +1,2 @@
+# Keep the original badge bytes stable across Windows and Unix checkouts.
+docs/assets/*.svg -text

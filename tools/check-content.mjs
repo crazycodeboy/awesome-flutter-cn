@@ -21,7 +21,7 @@ function section(start, end) {
 
 const articles = section('## 文章', '## 视频');
 const videos = section('## 视频', '## 组件');
-const intro = section('# Awesome Flutter 中文精选', '## 目录');
+const intro = section('<p align="center">', '## 目录');
 const course = (id, aid, source) =>
   '(https://api.geekailab.com/ss/u?cid=' + id + '&aid=' + aid + '&platform=' + source + ')';
 
@@ -29,6 +29,20 @@ function requireText(text, ...items) {
   for (const item of items) assert(text.includes(item), '缺少维护者内容或链接已改变 ' + item);
 }
 
+const header = intro.split('</p>').slice(0, 4);
+assert(header[1], '原版横幅或徽标区缺失');
+const badges = [...header[1].matchAll(/<img\b[^>]*alt="([^"]+)"[^>]*>/g)];
+assert.deepEqual(badges.map(m => m[1]), ['StackOverflow', 'Repos', 'Items', 'Awesome', 'Say Thanks'],
+  '请保留原有五枚徽标及顺序');
+for (const [i, source] of [
+  'label=StackOverflow', 'label=Repos', 'badge/Items-', 'docs/assets/awesome.svg', 'docs/assets/say-thanks.svg'
+].entries()) requireText(badges[i][0], source);
+requireText(header[0], 'alt="Awesome Flutter 中文精选"', 'src="docs/assets/awesome-flutter.png"');
+requireText(header[1], 'href="https://github.com/sindresorhus/awesome"', 'href="#致谢"', 'href="#目录"',
+  'stackoverflow.com/questions/tagged/flutter', 'github.com/search?q=flutter+language%3Adart');
+requireText(intro, 'alt="Star 收藏中文清单"', 'github/stars/crazycodeboy/awesome-flutter-cn?',
+  'alt="关注 CrazyCodeBoy"', 'github/followers/crazycodeboy?', 'href="https://github.com/crazycodeboy"');
+requireText(section('### 演示', '### UI'), '1Xdsp92.gif', '/gif/reply.gif', '1_Start.gif');
 requireText(intro, '860708630', '187818932', 'src="docs/assets/flutter-china-develope-qrcode-0.jpg"',
   course(672, 5, 'github'));
 requireText(articles, course(672, 5, 'devio'), course(487, 3, 'github'), course(321, 3, 'github'),
@@ -55,6 +69,9 @@ requireText(home, '[Flutter 中文博客](https://www.devio.org/tags/#Flutter)',
   '[CrazyCodeBoy](https://www.imooc.com/t/4951150)', '[json-to-dart](https://www.devio.org/io/tools/json-to-dart/)');
 
 for (const [file, digest] of [
+  ['awesome-flutter.png', '572ebdbb33f3fbcd0a835f02ce5c4dbeb1220cdca9d573ea2d02fa62c5e29ec8'],
+  ['awesome.svg', '55513f3aa5f9a3c961db3c8e2d4073f19791b5506b58080c37774a2521d2bc80'],
+  ['say-thanks.svg', '4a668565c957444bf5e4aae6e8460c3482c9dfe60bea9c84003831a920c15839'],
   ['flutter-china-develope-qrcode-0.jpg', '39ad7cc97cfe339d8da6ed64ca375f412b357d62fd720db49afdb3717a2c35a3'],
   ['ico_new.gif', '0612f9617c5f010c8ee349110359f6375b066d9f2d53d3f1678388cddd89b962'],
 ]) {
@@ -62,4 +79,4 @@ for (const [file, digest] of [
   requireText(home, path);
   assert.equal(createHash('sha256').update(read(path)).digest('hex'), digest, '原图发生变化 ' + file);
 }
-console.log('已核对文章、课程的各处展示与来源参数、专栏、博客、工具、群号和原图。');
+console.log('已核对横幅、五枚徽标、Star 和关注入口、动图、文章、课程及来源参数、专栏、博客、工具、群号和原图。');

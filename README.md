@@ -1,33 +1,56 @@
-# Awesome Flutter 中文精选
+<p align="center">
+  <a href="https://flutter.dev/"><img src="docs/assets/awesome-flutter.png" alt="Awesome Flutter 中文精选" width="850"></a>
+</p>
 
-面向 Flutter 中文开发者的**技术选型与实战资源库**。从一个具体需求出发，先看可运行的例子，再决定用哪个包。
+<p align="center">
+  <a href="https://stackoverflow.com/questions/tagged/flutter?sort=votes"><img alt="StackOverflow" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.stackexchange.com%2F2.3%2Ftags%2Fflutter%2Finfo%3Fsite%3Dstackoverflow&amp;query=%24.items%5B0%5D.count&amp;label=StackOverflow&amp;color=orange"></a>
+  <a href="https://github.com/search?q=flutter+language%3Adart&amp;type=Repositories"><img alt="Repos" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fsearch%2Frepositories%3Fq%3Dflutter%2Blanguage%253Adart%26per_page%3D1&amp;query=%24.total_count&amp;label=Repos&amp;color=brightgreen"></a>
+  <a href="#目录"><img alt="Items" src="https://img.shields.io/badge/Items-397-lightgrey.svg" title="397 处资源入口，包含专题、源码导读与历史参考"></a>
+  <a href="https://github.com/sindresorhus/awesome"><img alt="Awesome" src="docs/assets/awesome.svg"></a>
+  <a href="#致谢"><img alt="Say Thanks" src="docs/assets/say-thanks.svg"></a>
+</p>
+
+<p align="center">
+  <strong>Flutter 中文选型与实战</strong><br>
+  <a href="docs/selection.md">选型对比</a> · <a href="examples/streaming_chat/">AI 对话</a> · <a href="docs/migration.md">旧项目迁移</a> · <a href="docs/apps.md">源码导读</a> · <a href="#目录">全部资源</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/crazycodeboy/awesome-flutter-cn" title="点 Star 收藏中文选型清单"><img alt="Star 收藏中文清单" src="https://img.shields.io/github/stars/crazycodeboy/awesome-flutter-cn?style=social"></a>
+  <a href="https://github.com/crazycodeboy" title="关注 CrazyCodeBoy 看新包实测和迁移案例"><img alt="关注 CrazyCodeBoy" src="https://img.shields.io/github/followers/crazycodeboy?label=Follow%20%40crazycodeboy&amp;style=social"></a>
+</p>
+
+| 试用 | 带着问题试一遍 |
+| --- | --- |
+| [对话](examples/streaming_chat/) | **AI 断线重试会发两遍吗？** 运行示例，点「模拟断线」再点「重试」。本地模拟回复，无需密钥。 |
+| [查包](https://github.com/crazycodeboy/awesome-flutter-cn/releases/download/v2026.12.13/flutter-pubcheck.html) | **旧项目用了哪些停用包？** 下载后用浏览器打开，粘贴 `pubspec.yaml`，离线检查 12 个停用包和 Dart 下限。 |
+| [选图](docs/selection.md#相册和权限) | **换头像要读整个相册吗？** 对比系统选图和自建图库，试试只允许访问一张照片。 |
+
+点 **Star** 收藏这份选型清单。想看新包实测和旧项目迁移案例，欢迎[关注 CrazyCodeBoy](https://github.com/crazycodeboy)。
+
+# Awesome Flutter 中文精选
 
 <a href="https://flutter.dev/">Flutter</a>是Google出品的一款用于开发高性能、高保真、跨平台App(Android iOS)的SDK。
 
 如果您欣赏本篇内容📖，支持项目可见性，请给👍|⭐|👏
 
-[关注 CrazyCodeBoy](https://github.com/crazycodeboy) · [中文专栏](#中文专栏) · [实战课程](#实战课程) · [开发者交流群](#开发者交流群) · [资源目录](#目录)
+[资源目录](#目录) · [中文专栏](#中文专栏) · [实战课程](#实战课程) · [开发者交流群](#开发者交流群) · [交互动图](#演示)
 
 >[⭐整合ChatGPT与Flutter高级技术，手把手带你从0到1开发一款可运行在多端的聊天机器人App，帮助你抓住机遇，快速具备AI运用能力，成为移动端领域的AI高手👏](https://api.geekailab.com/ss/u?cid=672&aid=5&platform=github)
 
-**AI 回复到一半断线了，重试会多出一条消息吗？** [跑一遍流式对话示例](examples/streaming_chat/)，自己试试停止、重试和加载历史记录。使用本地模拟回复，无需 API 密钥。
-
-**旧教程里的包今天还能用吗？** 把 `pubspec.yaml` 粘贴到[离线检查页](https://github.com/crazycodeboy/awesome-flutter-cn/releases/download/v2026.12.13/flutter-pubcheck.html)，核对 12 个停用包和 Dart SDK 下限。下载 HTML 后用浏览器打开即可，文件内容留在本机。
-
-[查看 12 组替代包与回归测试](docs/migration.md) · [用 3 个开源项目复现](docs/migration.md#在真实项目里试一次) · [命令行与源码](tools/pubcheck/)
+## 按需求找资源
 
 | 你想做什么 | 从这里开始 |
 | --- | --- |
 | 给 AI 对话接入模型 | [处理半个汉字、取消订阅和重复回复](examples/streaming_chat/#接入真实服务) |
 | 两个包都能做，该选哪个 | [路由、相册、动效、音频与测试对照](docs/selection.md) · [17 个专题项目](docs/topics.md) |
-| 接手旧项目 | [按名称找回 82 个旧项目](docs/history.md) · [把 share 换成 share_plus](docs/migration.md#从-share-迁到-share_plus) |
+| 接手旧项目 | [历史参考 82 项](docs/history.md) · [12 组替代包](docs/migration.md) · [3 个开源项目复现](docs/migration.md#在真实项目里试一次) · [命令行与源码](tools/pubcheck/) |
+| 迁移旧版分享功能 | [把 share 换成 share_plus](docs/migration.md#从-share-迁到-share_plus) |
 | 第一次写 Flutter | [搭环境和写第一个应用](#教程) · [组件示例](#演示) |
 | 给原生 App 加一页 Flutter | [Android 与 iOS 接入步骤、官方示例和验收清单](docs/add-to-app.md) |
 | 做预约或排班 | [选日期、排多列日程、写入系统日历](#日历) |
 | 给新项目选库 | [导航与深链](#导航) · [状态管理](#状态管理) · [本地数据库](#本地数据库) · [扫码](#扫码器) |
 | 看完整项目 | [读书、日记与打卡源码导读](docs/apps.md) · [开源 App](#开源app) · [开源游戏](#开源游戏) · [开发工具](#实用工具) |
-
-点 **Star** 收藏这份清单，方便下次查包和升级旧项目。关注 [CrazyCodeBoy](https://github.com/crazycodeboy)，看后续的 Flutter 选型和迁移实测。
 
 ## 开发者交流群
 
@@ -108,6 +131,19 @@
 ## 组件
 
 ### 演示
+
+<table>
+  <tr>
+    <td align="center" width="25%"><a href="#日历"><img src="https://i.imgur.com/1Xdsp92.gif" width="200" alt="日历与日程联动"></a></td>
+    <td align="center" width="50%"><a href="docs/history.md#教程与完整应用"><img src="https://raw.githubusercontent.com/flschweiger/reply/4fd9c4a114829cf9eb586f253459aa862c2fadd4/gif/reply.gif" width="400" alt="Reply 邮件列表和详情转场"></a></td>
+    <td align="center" width="25%"><a href="#动画与交互"><img src="https://cdn.2dimensions.com/1_Start.gif" width="200" alt="The History of Everything 交互时间线"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="#日历">日历联动</a></td>
+    <td align="center"><a href="docs/history.md#教程与完整应用">Reply 邮件转场</a></td>
+    <td align="center"><a href="#动画与交互">历史时间线</a></td>
+  </tr>
+</table>
 
 - [Flutter 官方示例](https://github.com/flutter/samples) - 从独立示例了解布局、数据、平台交互与原生项目集成。
 - [Flutter示例](https://github.com/nisrulz/flutter-examples) - Nishant Srivastava 编写的简单基础的独立应用程序示例。
@@ -595,8 +631,10 @@
 - Flutter 中国开发者 QQ 交流群，1 群 `860708630`，2 群 `187818932`。[查看原群二维码](#开发者交流群)。
 - 遇到失效链接、过时依赖或推广跳转，请[报告问题](https://github.com/crazycodeboy/awesome-flutter-cn/issues/new)。推荐资源前请先读[投稿规则](CONTRIBUTING.md)。
 
-中文清单由 [CrazyCodeBoy](https://github.com/crazycodeboy) 维护，早期目录参考 [Solido/awesome-flutter](https://github.com/Solido/awesome-flutter)。感谢所有[贡献者](https://github.com/crazycodeboy/awesome-flutter-cn/graphs/contributors)。
+## 致谢
 
-[回到顶部](#awesome-flutter-中文精选) · [查看更新记录](https://github.com/crazycodeboy/awesome-flutter-cn/releases)
+中文清单由 [CrazyCodeBoy](https://github.com/crazycodeboy) 维护。感谢 [Solido/awesome-flutter](https://github.com/Solido/awesome-flutter) 提供原版横幅和早期目录，感谢 [BlueAquilae](https://twitter.com/BlueAquilae/status/1049315328835182592)、[Reply](docs/history.md#教程与完整应用) 和 [2Dimensions](https://github.com/2d-inc/HistoryOfEverything) 的交互演示，以及所有为中文清单[贡献内容的开发者](https://github.com/crazycodeboy/awesome-flutter-cn/graphs/contributors)。
+
+[回到顶部](#) · [查看更新记录](https://github.com/crazycodeboy/awesome-flutter-cn/releases)
 
 ## MIT Licensed
