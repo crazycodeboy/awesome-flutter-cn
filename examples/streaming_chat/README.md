@@ -50,6 +50,6 @@ flutter run -d chrome
 
 ## 验证范围
 
-2026-12-13 使用 Flutter 3.50.3、Dart 3.14.3 验证静态分析、7 个测试和 Web 发布构建。测试含 360 × 720 的窄屏操作。没有调用付费模型，也没有验证 Android 或 iOS 原生构建。
+2026-12 使用 Flutter 3.50.3、Dart 3.14.3 验证静态分析、7 个测试和 Web 发布构建。测试含 360 × 720 的窄屏操作。没有调用付费模型，也没有验证 Android 或 iOS 原生构建。
 
 [更多 Flutter 选型对比](../../docs/selection.md) · [关注 CrazyCodeBoy](https://github.com/crazycodeboy) · [反馈可复现问题](https://github.com/crazycodeboy/awesome-flutter-cn/issues/new)

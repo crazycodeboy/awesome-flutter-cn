@@ -10,7 +10,7 @@
 | 如何处理日记和附件 | [StoryPad](#storypad) | [GPL-3.0](https://github.com/theachoem/storypad/blob/724a447af57785fc1232bd346636320598ae69d2/LICENSE) |
 | 如何处理打卡、删除和同步 | [Table Habit](#table-habit) | [Apache-2.0](https://github.com/FriesI23/mhabit/blob/effc9cbc268a75a0ae383d68a8ce1f892e03f1a9/LICENSE) |
 
-以下链接固定到 2026-12-13 检查的提交。导读基于目录、源码和测试文本，未构建这三个第三方 App。复用前请看原仓库的许可文件，测试请使用样例数据。
+以下链接固定到 2026-12 检查的提交。导读基于目录、源码和测试文本，未构建这三个第三方 App。复用前请看原仓库的许可文件，测试请使用样例数据。
 
 ## Openreads
 

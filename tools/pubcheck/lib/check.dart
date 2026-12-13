@@ -1,7 +1,7 @@
 import 'package:pub_semver/pub_semver.dart';
 import 'package:yaml/yaml.dart';
 
-const checkedOn = '2026-12-13';
+const checkedOn = '2026-12';
 
 // pub.dev/api/packages/<name> → isDiscontinued and replacedBy.
 const rules = <String, (String, String)>{
