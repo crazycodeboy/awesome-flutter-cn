@@ -1,6 +1,5 @@
 <p align="center">
   <a href="https://github.com/crazycodeboy/awesome-flutter-cn"><img src="docs/assets/awesome-flutter.png" alt="Awesome Flutter 中文精选" width="620"></a><br>
-  <strong>Flutter 选型与实战</strong>
 </p>
 
 <p align="center">
