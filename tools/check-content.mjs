@@ -54,6 +54,20 @@ function checkBadge(block, alt, destination, src) {
   return new URL(url.replaceAll('&amp;', '&'), repository);
 }
 checkBadge(banner, 'Awesome Flutter 中文精选', repository, 'docs/assets/awesome-flutter.png');
+requireText(banner, '<a href="' + profile + '">@crazycodeboy</a> 维护');
+assert.deepEqual([...banner.matchAll(/\shref="([^"]+)"/g)].map(m => m[1]), [repository, profile],
+  '横幅和署名只链接本仓库与维护者主页');
+const column = '## CrazyCodeBoy 的 Flutter 实战笔记';
+const report = section('## Flutter 依赖体检', column);
+requireText(report, '<details>', '<summary>', '</summary>', '</details>',
+  'tools/pubcheck/fixtures/old.yaml', repository + '/releases/download/', '/flutter-pubcheck.html',
+  'docs/migration.md#12-组停用包迁移清单');
+const notes = read('docs/field-notes.md').toString('utf8').replaceAll('\r\n', '\n');
+requireText(notes, '../examples/network_retry.dart', '../examples/streaming_chat/', profile);
+for (const topic of ['开发依赖', '网络超时', '对话重试', '状态管理', '数据库迁移']) {
+  requireText(intro, 'docs/field-notes.md#' + topic + ')');
+  requireText(notes, '\n## ' + topic + '\n');
+}
 const followerURL = 'https://img.shields.io/github/followers/crazycodeboy';
 const follow = checkBadge(badges, 'Follow @crazycodeboy', profile, followerURL);
 assert.equal(follow.searchParams.get('label'), 'Follow @crazycodeboy');
@@ -110,4 +124,4 @@ for (const [file, digest] of [
   requireText(home, path);
   assert.equal(createHash('sha256').update(read(path)).digest('hex'), digest, '原图发生变化 ' + file);
 }
-console.log('已核对横幅、三枚徽标、排名、页尾致谢、动图、文章、课程及来源参数、专栏、博客、工具、群号和原图。');
+console.log('已核对作者署名、体检示例、实战笔记、横幅、三枚徽标、排名、页尾致谢、动图、文章、课程及来源参数、专栏、博客、工具、群号和原图。');

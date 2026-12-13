@@ -1,5 +1,6 @@
 <p align="center">
-  <a href="https://github.com/crazycodeboy/awesome-flutter-cn"><img src="docs/assets/awesome-flutter.png" alt="Awesome Flutter 中文精选" width="850"></a>
+  <a href="https://github.com/crazycodeboy/awesome-flutter-cn"><img src="docs/assets/awesome-flutter.png" alt="Awesome Flutter 中文精选" width="620"></a><br>
+  <strong>Flutter 选型与实战</strong> · <a href="https://github.com/crazycodeboy">@crazycodeboy</a> 维护
 </p>
 
 <p align="center">
@@ -14,24 +15,41 @@
 </p>
 
 <p align="center">
-  <strong>Flutter 中文选型与实战</strong><br>
-  <a href="docs/selection.md">选型</a> · <a href="examples/streaming_chat/">AI 对话</a> · <a href="docs/migration.md">迁移</a> · <a href="docs/apps.md">源码导读</a> · <a href="#目录">目录</a>
+  <a href="#flutter-依赖体检">依赖体检</a> · <a href="docs/field-notes.md">实战笔记</a> · <a href="docs/selection.md">选型</a> · <a href="docs/apps.md">源码导读</a> · <a href="#目录">目录</a>
 </p>
 
-<table>
-  <tr>
-    <td width="100" align="center"><a href="examples/streaming_chat/"><strong>AI 对话</strong></a></td>
-    <td><strong>断线重试会发两遍吗？</strong> 运行示例，点「模拟断线」再点「重试」。本地模拟回复，无需密钥。</td>
-  </tr>
-  <tr>
-    <td align="center"><a href="https://github.com/crazycodeboy/awesome-flutter-cn/releases/download/v2026.12.13/flutter-pubcheck.html"><strong>依赖体检</strong></a></td>
-    <td><strong>旧项目用了哪些停用包？</strong> 下载后用浏览器打开，粘贴 <code>pubspec.yaml</code>，离线检查 12 个停用包和 Dart 下限。</td>
-  </tr>
-  <tr>
-    <td align="center"><a href="docs/selection.md#相册和权限"><strong>相册选型</strong></a></td>
-    <td><strong>换头像要读整个相册吗？</strong> 对比系统选图和自建图库，试试只允许访问一张照片。</td>
-  </tr>
-</table>
+## Flutter 依赖体检
+
+**接手旧项目，哪些包要先换？** [下载离线版](https://github.com/crazycodeboy/awesome-flutter-cn/releases/download/v2026.12.13/flutter-pubcheck.html)，用浏览器打开，粘贴 `pubspec.yaml`，检查 12 个已知停用包和 Dart 版本下限。全程离线，无需安装 Flutter。
+
+<details>
+<summary><strong>查看示例报告</strong>　4 个停用包 · 1 条 Dart 提示</summary>
+
+以下是[内置示例](tools/pubcheck/fixtures/old.yaml)的检查结果。工具只读依赖声明，实际迁移还要核对代码用法和平台兼容性。
+
+| 停用包 → 替代包 | 先验证什么 |
+| --- | --- |
+| `connectivity` →<br>`connectivity_plus` | 连上 Wi-Fi 后请求超时，应用能否恢复？ |
+| `flutter_markdown` →<br>`flutter_markdown_plus` | 表格显示是否正常？链接能否点击？ |
+| `moor` →<br>`drift` | 用旧库副本升级，原有记录能否读出？ |
+| `moor_generator` →<br>`drift_dev` | 重新生成代码后，哪些接口发生了变化？ |
+
+示例的 Dart 下限为 2.7，低于 2.12。升级前先评估空安全迁移，单改版本号无法迁移源码。
+
+</details>
+
+[12 组替代方案](docs/migration.md#12-组停用包迁移清单) · [3 个真实项目](docs/migration.md#在真实项目里试一次) · [工具源码](tools/pubcheck/)
+
+## CrazyCodeBoy 的 Flutter 实战笔记
+
+**[写在开发依赖里的包，能直接删吗？](docs/field-notes.md#开发依赖)** 在 Taskist 里，设置页用 `share` 分享内容，新增清单页用 `connectivity` 判断网络。两个包都放在了开发依赖里。
+
+- [连上 Wi-Fi，为什么还会超时？](docs/field-notes.md#网络超时) · 用纯 Dart 模拟迟到的响应
+- [AI 对话断线重试会发两遍吗？](docs/field-notes.md#对话重试) · [运行示例](examples/streaming_chat/)，本地模拟回复，无需密钥
+- [什么时候需要共享状态？](docs/field-notes.md#状态管理) · 从聊天页的停止按钮看状态归属
+- [数据库迁移为什么要检查两个包？](docs/field-notes.md#数据库迁移) · 一起核对运行库与代码生成器
+
+[阅读全部笔记](docs/field-notes.md) · [换头像要读整个相册吗？](docs/selection.md#相册和权限) · [旧项目迁移](docs/migration.md)
 
 想看新包实测和旧项目迁移案例？到 [@crazycodeboy 的主页](https://github.com/crazycodeboy) 点 **Follow**。在仓库顶部点 **Star** 收藏清单。
 
@@ -69,6 +87,8 @@
 <img src="docs/assets/flutter-china-develope-qrcode-0.jpg" width="540" alt="Flutter 中国开发者 QQ 交流群，左侧为 1 群，右侧为 2 群">
 
 ## 目录
+
+[Flutter 依赖体检](#flutter-依赖体检) · [CrazyCodeBoy 的 Flutter 实战笔记](docs/field-notes.md) · [AI 对话示例](examples/streaming_chat/)
 
 [教程选读](docs/reading.md)　[布局与滚动](docs/reading.md#布局与滚动) · [状态与重建](docs/reading.md#状态与重建) · [手势与动画](docs/reading.md#手势与动画) · [渲染与性能](docs/reading.md#渲染与性能) · [视频与播客](docs/reading.md#视频与播客)
 
