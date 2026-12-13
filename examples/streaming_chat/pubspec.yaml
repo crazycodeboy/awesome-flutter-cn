@@ -1,0 +1,17 @@
+name: streaming_chat
+description: A local Flutter demo of streaming replies, cancellation and retry.
+publish_to: none
+environment:
+  sdk: ^3.13.0
+  flutter: '>=3.47.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_chat_core: ^2.9.1
+  flutter_chat_ui: ^2.12.0
+  material_ui: ^1.13.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true

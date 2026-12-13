@@ -1,0 +1,7 @@
+.dart_tool/
+build/
+.flutter-plugins*
+.idea/
+*.iml
+.metadata
+coverage/

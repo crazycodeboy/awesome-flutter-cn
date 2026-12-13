@@ -45,6 +45,38 @@
 
 最后三项建议一起检查。`drift_sqflite` 主要面向从 `moor_flutter` 迁出的项目，新项目请先看 [Drift 的存储方案说明](https://pub.dev/packages/drift_sqflite)。
 
+## 从 share 迁到 share_plus
+
+以 [flutter-go 的旧依赖](https://github.com/alibaba/flutter-go/blob/a41b2124278e9f17d222ec1cea2ace3042be03f7/pubspec.yaml)为起点，单独迁移「分享书摘」这个动作。原工程还需处理空安全与其他旧依赖。先在可构建的分支上保留当前分享效果和锁文件，再搜索 `package:share/share.dart` 和 `Share.share(`，包括自己封装的工具类。
+
+1. 在同一次编辑中把 `pubspec.yaml` 里的 `share` 改为 [share_plus](https://pub.dev/packages/share_plus)，核对所选版本的 Flutter、Dart、Android 和 iOS 构建要求。下面使用 13.3.1 的接口。若旧工具链无法解析，先确定能升级的工具链或选兼容版本，再按对应文档改代码。
+2. 运行 `flutter pub get`，检查锁文件。将原来只传一段文本的调用改成下方函数。参数 `button` 取自分享按钮处的 `Builder`，用于计算 iPad 弹窗锚点。`share` 可以传入测试替身。
+
+```dart
+import 'package:flutter/widgets.dart';
+import 'package:share_plus/share_plus.dart';
+
+Future<ShareResult?> shareQuote(
+  BuildContext button,
+  String quote, {
+  SharePlus? share,
+}) async {
+  final text = quote.trim();
+  if (text.isEmpty || !button.mounted) return null;
+  final box = button.findRenderObject();
+  if (box is! RenderBox || !box.hasSize || box.size.isEmpty) return null;
+  final origin = box.localToGlobal(Offset.zero) & box.size;
+  return (share ?? SharePlus.instance).share(
+    ShareParams(text: text, sharePositionOrigin: origin),
+  );
+}
+```
+
+3. 分享进行中先禁用重复提交，完成或抛错后再恢复按钮。返回 `null` 说明没有发起请求。`dismissed` 表示取消，`unavailable` 表示拿不到结果。即使返回 `success`，也无法据此确认对方已收到书摘。
+4. 分开测试空白文本、带换行和表情的中文书摘、取消、连续点击，以及平板横屏时的弹出位置。升级其他旧包前，单独提交这次改动，便于比较锁文件和回退。
+
+本例在 Flutter 3.50.3 上用测试替身核对了文本、弹窗锚点和取消结果。真实分享面板、设备差异和旧 App 整体升级仍需实机验证。[查找其他历史项目](history.md)
+
 ## 从检查到上线
 
 1. 先保存当前代码、锁文件和关键界面截图。在独立分支记录 `flutter --version`，再看 `flutter pub outdated`。重点看当前约束下可升级的版本和调整约束后可解析的版本，参见 [pub outdated](https://dart.dev/tools/pub/cmd/pub-outdated)。

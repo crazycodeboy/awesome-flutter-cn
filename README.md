@@ -1,5 +1,7 @@
 # Awesome Flutter 中文精选
 
+面向 Flutter 中文开发者的**技术选型与实战资源库**。从一个具体需求出发，先看可运行的例子，再决定用哪个包。
+
 <a href="https://flutter.dev/">Flutter</a>是Google出品的一款用于开发高性能、高保真、跨平台App(Android iOS)的SDK。
 
 如果您欣赏本篇内容📖，支持项目可见性，请给👍|⭐|👏
@@ -8,19 +10,24 @@
 
 >[⭐整合ChatGPT与Flutter高级技术，手把手带你从0到1开发一款可运行在多端的聊天机器人App，帮助你抓住机遇，快速具备AI运用能力，成为移动端领域的AI高手👏](https://api.geekailab.com/ss/u?cid=672&aid=5&platform=github)
 
+**AI 回复到一半断线了，重试会多出一条消息吗？** [跑一遍流式对话示例](examples/streaming_chat/)，自己试试停止、重试和加载历史记录。使用本地模拟回复，无需 API 密钥。
+
 **旧教程里的包今天还能用吗？** 把 `pubspec.yaml` 粘贴到[离线检查页](https://github.com/crazycodeboy/awesome-flutter-cn/releases/download/v2026.12.13/flutter-pubcheck.html)，核对 12 个停用包和 Dart SDK 下限。下载 HTML 后用浏览器打开即可，文件内容留在本机。
 
 [查看 12 组替代包与回归测试](docs/migration.md) · [用 3 个开源项目复现](docs/migration.md#在真实项目里试一次) · [命令行与源码](tools/pubcheck/)
 
 | 你想做什么 | 从这里开始 |
 | --- | --- |
+| 给 AI 对话接入模型 | [处理半个汉字、取消订阅和重复回复](examples/streaming_chat/#接入真实服务) |
+| 两个包都能做，该选哪个 | [路由、相册、动效、音频与测试对照](docs/selection.md) · [17 个专题项目](docs/topics.md) |
+| 接手旧项目 | [按名称找回 82 个旧项目](docs/history.md) · [把 share 换成 share_plus](docs/migration.md#从-share-迁到-share_plus) |
 | 第一次写 Flutter | [搭环境和写第一个应用](#教程) · [组件示例](#演示) |
 | 给原生 App 加一页 Flutter | [Android 与 iOS 接入步骤、官方示例和验收清单](docs/add-to-app.md) |
 | 做预约或排班 | [选日期、排多列日程、写入系统日历](#日历) |
 | 给新项目选库 | [导航与深链](#导航) · [状态管理](#状态管理) · [本地数据库](#本地数据库) · [扫码](#扫码器) |
-| 看完整项目 | [开源 App](#开源app) · [开源游戏](#开源游戏) · [开发工具](#实用工具) |
+| 看完整项目 | [读书、日记与打卡源码导读](docs/apps.md) · [开源 App](#开源app) · [开源游戏](#开源游戏) · [开发工具](#实用工具) |
 
-点 **Star** 收藏这份清单，方便下次查包和升级旧项目。
+点 **Star** 收藏这份清单，方便下次查包和升级旧项目。关注 [CrazyCodeBoy](https://github.com/crazycodeboy)，看后续的 Flutter 选型和迁移实测。
 
 ## 开发者交流群
 
@@ -32,9 +39,9 @@
 
 ## 目录
 
-[文章](#文章) · [中文专栏](#中文专栏) · [实战课程](#实战课程) · [视频](#视频) · [组件](#组件) · [模板](#模板) · [插件](#插件) · [框架](#框架) · [实验性](#实验性) · [引擎](#引擎) · [游戏引擎](#游戏引擎) · [开源 App](#开源app) · [实用工具](#实用工具) · [书籍](#书籍) · [博客](#博客) · [附加](#附加) · [社区](#社区) · [投稿](CONTRIBUTING.md)
+[选型对照](docs/selection.md) · [专题](docs/topics.md) · [历史参考](docs/history.md) · [文章](#文章) · [中文专栏](#中文专栏) · [实战课程](#实战课程) · [视频](#视频) · [组件](#组件) · [模板](#模板) · [插件](#插件) · [框架](#框架) · [实验性](#实验性) · [引擎](#引擎) · [游戏引擎](#游戏引擎) · [开源 App](#开源app) · [实用工具](#实用工具) · [书籍](#书籍) · [博客](#博客) · [附加](#附加) · [社区](#社区) · [投稿](CONTRIBUTING.md)
 
-> **怎样看标记**　截至 2026-12-13，`已归档` 表示对应 GitHub 仓库已归档。`旧版 Dart` 表示仓库根目录或所链接包的 SDK 下限早于 2.12。历史代码仍可参考，复制依赖前先查 pub.dev。未标记的项目也需要自行验证构建和平台支持。
+> 从旧教程找库？[历史参考](docs/history.md)保留了已归档仓库、旧版 Dart 示例和未声明 SDK 下限的 Planets。主目录也请按目标平台核对版本，先跑示例再接入。
 
 ## 文章
 
@@ -71,8 +78,8 @@
 - [Flutter 官方学习路径](https://docs.flutter.dev/learn) - 按顺序学习 Dart、布局、交互与状态。
 - [组件目录](https://docs.flutter.dev/ui/widgets) - 知道想实现什么效果时，按用途查找 Widget。
 - [示例与操作指南](https://docs.flutter.dev/reference/learning-resources) - 从一个具体任务找到相关文档和可运行示例。
-- [Planets 源码](https://github.com/sergiandreplace/flutter_planets_tutorial) - 原教程链接已失效。可按 Sergi Martínez 的提交顺序阅读布局演进。旧示例未声明 Dart SDK 下限，运行前需检查兼容性。
-- [Todo List](https://github.com/lesnitsky/todolist_flutter) `旧版 Dart` - Andrei Lesnitsky 的待办事项示例，适合读列表和交互逻辑。
+
+[Planets 布局教程和 Todo List 示例](docs/history.md#教程与完整应用)已移至历史参考。
 
 ### 进阶
 
@@ -105,31 +112,25 @@
 - [Flutter 官方示例](https://github.com/flutter/samples) - 从独立示例了解布局、数据、平台交互与原生项目集成。
 - [Flutter示例](https://github.com/nisrulz/flutter-examples) - Nishant Srivastava 编写的简单基础的独立应用程序示例。
 - [Flutter目录](https://github.com/X-Wei/flutter_catalog) - X-Wei 展示 Flutter 组件，同时显示源代码。
-- [生成艺术](https://github.com/Solido/flutter-d-art) `旧版 Dart` - Robert Felker 创建的生成艺术作品。
 
 ### UI
 
+- [flutter_chat_ui](https://pub.dev/packages/flutter_chat_ui) - 对话列表和输入框。模型与历史消息由应用接入。[试跑流式回复、停止和重试](examples/streaming_chat/)。
+- [smooth_page_indicator](https://pub.dev/packages/smooth_page_indicator) - 给 PageView 加分页提示，滑动和点击共用一个 PageController。[引导页示例](docs/selection.md#引导页和动效)。
+- [tdesign_flutter](https://pub.dev/packages/tdesign_flutter) - 腾讯的移动端组件库。用[同一张昵称表单](docs/selection.md#表单和设计系统)和 Material 比较主题、错误提示与本地化。
 - [StaggeredGridView](https://github.com/letsar/flutter_staggered_grid_view) - 可变大小瓦片的网格视图，由 Romain Rastel 创建。
-- [Radial Menu](https://github.com/xqwzts/flutter_radial_menu) `旧版 Dart` - 动画径向菜单，由 Victor Choueiri 创建。
 - [Tinder Cards](https://github.com/Ivaskuu/tinder_cards) - 类似 Tinder 的卡片滑动效果，由 Ivascu Adrian 创建。
-- [Flip Panel](https://github.com/hnvn/flutter_flip_panel) `旧版 Dart` - 带有内置动画的翻转面板，由 HungHD 创建。
 - [Facebook Reactions](https://github.com/duytq94/flutter-fb-reactions-animation) - Facebook 反应小部件，由 Duy Tran 创建。
-- [Flushbar](https://github.com/AndreHaueisen/flushbar) `旧版 Dart` - 高度可配置的 Snackbar，由 Andre Haueisen 创建。
 - [Stepper Touch](https://github.com/Rahiche/stepper_touch) - 漂亮动画的侧面值步进器，由 Raouf Rahiche 创建。
 - [Typeahead](https://github.com/AbdulRahmanAlHamali/flutter_typeahead) - 用户输入时显示覆盖建议的小部件，由 Abdul Rahman Al Hamali 创建。
-- [Snaplist](https://github.com/ariedov/flutter_snaplist) `旧版 Dart` - 创建可捕捉的列表视图，由 David Leibovych 创建。
-- [Pin Code](https://github.com/LiewJunTung/pin_code_text_field) `已归档` `旧版 Dart` - 用于登录和 OTP 的动画和可定制的 Pin 码，由 Liew Jun Tung 创建。
 - [Folding Cell](https://github.com/faob-dev/folding_cell) - 折叠小部件，由 Faob 创建。
 - [Liquid Pull To Refresh](https://github.com/aagarwal1012/Liquid-Pull-To-Refresh) - 美观和可定制的刷新指示器，由 Ayush Agarwal 创建。
-- [Slide Container](https://pub.dev/packages/slide_container) `旧版 Dart` - 以平滑阻尼运动的方式垂直和水平滑动，由 Quentin Le Guennec 创建。
 - [Direct Select](https://github.com/LanarsInc/direct-select-flutter) - 全屏模态弹出的选择小部件，由 Ivan Yatsouba 创建。
 - [Before After](https://github.com/xsahil03x/before_after) - 美观的滑块，方便展示两张图片之间的差异，由 Sahil Kumar 创建。
 - [Scratcher](https://github.com/vintage/scratcher) - 刮刮卡小部件，临时隐藏用户内容，由 Kamil Rykowski 创建。
 - [Image Sequence Animator](https://github.com/aliyigitbireroglu/flutter-image-sequence-animator) - 一款简单的小部件，用于动画化一组图片，提供完全自定义控制，作为使用 GIF 文件的替代方案，由 Ali Yigit Bireroglu 创建。
 - [Beautiful_Popup](https://github.com/jaweii/Flutter_beautiful_popup) - 美化应用弹出窗口，由 jaweii 创建。
 - [Credit Card Form](https://github.com/Origogi/Flutter-Credit-Card-Input-Form) - 动画信用卡输入表单，由 Origogi 创建。
-- [Animated Selection Slide](https://github.com/bilketay/animated_selection_slide) `旧版 Dart` - 通过滑动实现动画化的选择小部件，由 Sezgin Bilgetay 创建。
-- [Flutter Tags](https://github.com/Dn-a/flutter_tags) `旧版 Dart` - 带有不同自定义选项的标签小部件，由 Di Natale Antonino 创建。
 - [Flutter Neumorphic](https://github.com/Idean/Flutter-Neumorphic) - 用于 Flutter 的现成 Neumorphic 套件，支持🕶️暗黑模式。
 - [Dough](https://github.com/josiahsrc/dough) - 创建可压缩用户界面的小部件，由 Josiah Saunders 创建。
 - [Card Settings](https://github.com/codegrue/card_settings) - 用于构建设置表单的包，由 codegrue 创建。
@@ -162,8 +163,6 @@
 - [Google Nav Bar](https://github.com/sooxt98/google_nav_bar) - 一款现代化的 Google 风格导航栏，由 Sooxt98 创建。
 
 #### 滑块
-- [RangeSlider](https://github.com/boeledi/RangeSlider) `旧版 Dart` - 滑动选择范围的 Flutter 组件，由 Didier Boelens 提供。
-- [Fluid Slider](https://github.com/rvamsikrishna/flutter_fluid_slider) `旧版 Dart` - 具有最小设计和流体状动画的滑块，由 Vamsi Krishna 提供。
 - [Flutter Xlider](https://github.com/Ali-Azmoud/flutter_xlider) - 具有 RTL 支持的水平和垂直材料设计滑块和范围滑块，由 Ali-Azmoud 提供。
 
 #### UI 助手
@@ -177,7 +176,6 @@
 
 #### Material 设计
 
-- [Unicorn Speed Dial](https://github.com/tiagojencmartins/unicornspeeddial) `旧版 Dart` - 带有快速拨号 Flutter 浮动动作按钮 ，由 Tiago Martins 提供。
 - [Slidable](https://github.com/letsar/flutter_slidable) - 带有左右滑动操作的可滑动列表项组件，由 Romain Rastel 提供。
 
 #### Cupertino 设计
@@ -194,6 +192,7 @@
 - [图片滤镜](https://github.com/skkallayath/photofilters) - 对图像应用滤镜，由 Sharafudheen KK 创建。
 - [闪耀效果](https://github.com/JonathanMonga/flutter_shine.dart) - 通过动态光源位置创建漂亮的阴影效果，由 Jonathan Monga 创建。
 - [Clay Containers](https://github.com/MichaelCharles/clay_containers) - 用于创建自定义设计的 Neumorphic 小部件基础，由 Michael Charles 创建。
+
 #### 日历
 
 - [table_calendar](https://pub.dev/packages/table_calendar) - 选单个日期或日期范围，适合签到、打卡和月历标记。
@@ -216,7 +215,6 @@
 ### 图片
 
 - [轮播滑块](https://github.com/serenader2014/flutter_carousel_slider) - 由 serenader 制作的轮播滑块小部件，支持无限滚动和自定义子部件。
-- [视差图片](https://github.com/pulyaevskiy/parallax-image) `旧版 Dart` - 由 Anatoly Pulyaevskiy 制作的视差图片效果。
 - [照片查看](https://github.com/bluefireteam/photo_view) - 可缩放的图片查看器，带有加载占位符，由 Renan C. Araújo 制作。
 - [SVG](https://github.com/dnfield/flutter_svg) - SVG 解析、渲染和小部件库，由 Dan Field 制作。
 - [图片裁剪](https://github.com/hnvn/flutter_image_cropper) - 支持比例、旋转和缩放的图片裁剪，由 HungHD 制作。
@@ -227,6 +225,7 @@
 
 #### 图片选择器
 
+- [photo_manager](https://pub.dev/packages/photo_manager) - 定制相册、分页加载缩略图。[和 image_picker 对比](docs/selection.md#相册和权限)，重点检查部分授权。
 - [image_picker](https://pub.dev/packages/image_picker) - 从系统相册选图或用相机拍摄，注意权限与取消操作。
 - [微信资产选择器](https://github.com/fluttercandies/flutter_wechat_assets_picker) - 微信风格的资产选择器，支持多个资产，由 Alex Li 制作。
 
@@ -234,40 +233,27 @@
 
 - [google_maps_flutter](https://pub.dev/packages/google_maps_flutter) - 在 Flutter 应用中嵌入 Google 地图。
 - [flutter_map](https://pub.dev/packages/flutter_map) - 基于瓦片的地图组件，接入前核对地图服务的许可和用量限制。
-- [早期 Google Map View](https://github.com/apptreesoftware/flutter_google_map_view) `已归档` `旧版 Dart` - AppTree Software 的历史实现。
 - [GeoCoder](https://github.com/aloisdeniel/flutter_geocoder) - 提供正向和反向地理编码库，由 Aloïs Deniel 提供。
-- [早期 Map 示例](https://github.com/apptreesoftware/flutter_map) `旧版 Dart` - AppTree Software 的 Leaflet 风格地图实现。
-- [Mapbox GL](https://github.com/mapbox/flutter-mapbox-gl) `旧版 Dart` - 交互式，可定制的矢量地图。
-- [AMap](https://github.com/fluttify-project/amap_map_fluttify) `已归档` `旧版 Dart` - 高德地图插件，由 fluttify-project。
 
 ### 图表
 
-- [环形图](https://github.com/xqwzts/flutter_circular_chart) `旧版 Dart` - 由 Victor Choueiri 制作的动画径向和饼图。
-- [Sparkline](https://github.com/xqwzts/flutter_sparkline) `旧版 Dart` - 由 Victor Choueiri 制作的 Sparkline 图表。
-- [Charts](https://github.com/google/charts) `已归档` - Google Charts 团队制作。
 - [蜡烛图](https://github.com/trentpiercy/flutter-candlesticks) - OHLC 和交易量图表，由 Trent Piercy 制作。
-- [FCharts](https://github.com/thekeenant/fcharts) `旧版 Dart` - 美观、响应式、动画效果的图表，由 Keenan Thompson 制作。
 - [FL Chart](https://github.com/imaNNeo/fl_chart) - 在 Flutter 中绘制出色的图表，由 Iman Khoshabi 制作。
 - [贝塞尔图表](https://github.com/aeyrium/bezier-chart) - Flutter 中美观的贝塞尔线图小部件，具有高度交互和可配置性，由 Diego Velasquez 制作。
-- [Echarts](https://github.com/entronad/flutter_echarts) `已归档` - 大量高级响应式图表集合，由 LIN Chen 制作。
 - [Graphic](https://github.com/entronad/graphic) - 基于图形语法的数据可视化库，由 LIN Chen 制作。
 
 ### 导航
 
+- [auto_route](https://pub.dev/packages/auto_route) - 从页面定义生成类型化路由。对比 [go_router 与 auto_route](docs/selection.md#路由和深链) 如何从链接打开书籍详情。
 - [Navigator 与路由](https://docs.flutter.dev/ui/navigation) - 少量页面的入栈、返回和结果传递，先看内置导航。
 - [go_router](https://pub.dev/packages/go_router) - 需要深链、网页地址同步或嵌套导航时，可用 URL 描述页面状态。
 - [Fluro](https://github.com/lukepighetti/fluro) - 带通配符、查询参数和转场的路由方案。
-- [PageView Indicator](https://github.com/leocavalcante/page_view_indicator) `旧版 Dart` - 为 PageView 构建页面指示器，由 Leo Cavalcante 制作。
-- [深层链接导航](https://github.com/Dennis-Krasnov/Flutter-Deep-Link-Navigation) `旧版 Dart` - 在 Flutter 中实现完整的深层链接导航的优雅抽象，由 Dennis Krasnov 制作。
 
 ### 身份验证
 
 - [local_auth](https://pub.dev/packages/local_auth) - 调用设备支持的生物识别或系统凭据验证。
-- [Login](https://github.com/rodydavis/flutter_login) `旧版 Dart` - 自持 Face ID, Touch ID, 和 指纹识别验证的 Flutter 库，由 Rody Davis 提供。
 - [google_sign_in](https://pub.dev/packages/google_sign_in) - 接入 Google 登录，按平台配置客户端。
 - [firebase_auth](https://pub.dev/packages/firebase_auth) - 用 Firebase 管理登录流程和身份状态。
-- [Facebook Login](https://github.com/roughike/flutter_facebook_login) `已归档` `旧版 Dart` - 使用原生 Android 和 iOS 的 Facebook 登录 SDK 进行身份验证 Iiro Krankka。
-- [Apple Sign-In](https://github.com/tomgilder/flutter_apple_sign_in) `旧版 Dart` - 苹果登录插件，由 Tom Gilder。
 - [OAuth](https://github.com/hitherejoe/FlutterOAuth) - Buffer, Strava, Unsplash, Github 登录验证，由 Joe Birch 提供。
 - [SimpleAuth](https://github.com/Clancey/simple_auth) - Azure Active Directory, Amazon, Dropbox, Facebook, Github, Google, Instagram, Linked In, Microsoft Live Connect, Github 的登录验证，由 James Clancey 提供。
 - [Flutter AppAuth](https://github.com/MaikuB/flutter_appauth) - 提供围绕 AppAuth iOS 和 Android SDK 的包装的插件，由 Michael Bui 提供。
@@ -275,7 +261,6 @@
 ### 文字和富文本
 
 - [flutter_markdown_plus](https://pub.dev/packages/flutter_markdown_plus) - 在 Flutter 中渲染 Markdown。旧包 `flutter_markdown` 已停用，见[迁移清单](docs/migration.md)。
-- [Masked Text](https://github.com/bhrott/flutter-masked-text) `旧版 Dart` - 由 Ben-hur Santos Ott 制作的带有自定义和货币格式的蒙版文本。
 - [Zefyr](https://github.com/memspace/zefyr) - 由 Memspace 制作的柔和且温和的富文本编辑器。
 - [AutoSizeText](https://github.com/simc/auto_size_text) - 自动调整文本大小，使其完美适应边界，由 Simon Leier 制作。
 - [Parsed Text](https://github.com/fayeed/flutter_parsed_text) - 基于内容识别的交互式文本，还支持正则表达式，由 Fayeed Pawaskar 制作。
@@ -289,28 +274,22 @@
 
 ### 分析
 
-- [Usage](https://github.com/dart-archive/usage) `已归档` - 用于命令行、Web 和 Flutter 应用程序的 Google Analytics 封装。
 - [firebase_analytics](https://pub.dev/packages/firebase_analytics) - 接入 Firebase Analytics，采集应用事件。
-- [Pure Mixpanel](https://github.com/seenickcode/pure_mixpanel) `旧版 Dart` - 用于流行的 Mixpanel.com 的分析工具，由 Nick Manning 制作。
 
 ### 国际化
 
-- [GenLang](https://github.com/AkoWu101/gen_lang) `旧版 Dart` - 国际化代码生成器，由 King Wu 制作。
-- [Flutter Translate](https://github.com/Jesway/flutter_translate) `已归档` - 国际化（i18n）库，由 Florin Bratan 制作。
 - [attranslate](https://github.com/fkirc/attranslate) - 通过 fkirc 制作的自动化翻译 ARB 或 JSON 文件工具。
 
 ### 样式
 
-- [Flutterial](https://github.com/rxlabz/panache) `已归档` - Flutter 材料主题浏览器，由 Erick Ghaumez 制作。
 - [Pigment](https://github.com/bregydoc/pigment) - 在 Flutter 中使用颜色的简单但实用的包。
 
 ### 媒体
+
 #### 音频
 
-- [Flutter Audio Recorder](https://github.com/rmbrone/flutter_audio_recorder) `已归档` `旧版 Dart` - 提供完整的录音控制和访问录音详细信息，如电平测量，由 Wenyan Li 制作。
-- [Audio Recorder](https://github.com/ZaraclaJ/audio_recorder) `旧版 Dart` - 录制音频并将其存储在本地，由 Jordan Alcaraz 制作。
+- [audioplayers](https://pub.dev/packages/audioplayers) - 播放多段短音效，适合按钮反馈与游戏提示音。[后台控制的分工](docs/selection.md#音效和后台播放)。
 - [Flutter Sound](https://github.com/Canardoux/flutter_sound) - 一手掌握的 Flutter 音频录制和播放器，由 dooboolab 制作。
-- [AssetsAudioPlayer](https://github.com/florent37/Flutter-AssetsAudioPlayer) `已归档` - 同时播放来自资源/网络/文件的音频，并显示通知 [android / ios / web / macos]。
 - [audio_service](https://pub.dev/packages/audio_service) - Ryan Heise 的后台音频服务，支持系统媒体控制。
 
 #### 视频播放与采集
@@ -323,7 +302,7 @@
 
 #### 语音
 
-- [Speech Recognition](https://github.com/rxlabz/speech_recognition) `已归档` `旧版 Dart` - 语音转文本，由 Erick Ghaumez 制作。
+旧版 [Speech Recognition](docs/history.md#分析与媒体) 已归档，保留语音识别的交互示例。
 
 ### 云存储和偏好设置
 
@@ -347,28 +326,20 @@
 ## 模板
 - [电影详情](https://github.com/roughike/movie-details-ui) - 由 Iiro Krankka 制作的电影详情页面。
 - [Mates](https://github.com/CodemateLtd/FlutterMates) - 如何从 randomuser.me API 加载个人资料和一个漂亮的个人资料详情页面，由 Iiro Krankka 制作。
-- [天气应用](https://github.com/alessandroaime/Weather) `已归档` - 使用 Canvas 和动画的天气应用，由 Alessandro Aime 制作。
 - [TodoMVC](https://github.com/brianegan/flutter_architecture_samples) - 包含不同风格（Vanilla、Redux、built_redux）的 TODO 应用程序，由 Brian Egan 制作。
 - [餐厅菜单](https://github.com/braulio94/menu_flutter) - 餐厅菜单，由 Braulio Cassule 制作。
 - [UI 挑战](https://github.com/tomialagbe/flutter_ui_challenges) - 个人资料、旅行、美食应用，由 Tomi Alagbe 制作。
-- [Cupertino 设置](https://github.com/matthinc/flutter_cupertino_settings) `已归档` - iOS 设置，由 Matthias Rupp 制作。
 - [音乐播放器](https://github.com/thosakwe/flutter_music_player) - 音乐播放器组件，由 Tobe O 制作。
 - [仪表盘](https://github.com/Ivaskuu/dashboard) - 仪表盘和商店项目，由 Ivascu Adrian 制作。
 - [Todo](https://github.com/MarcL01/FlutterTodo) - 来自 Dribble 的 TODO 模板，由 Marc L 制作。
 - [卡片滑动动画](https://github.com/geekruchika/FlutterCardSwipe) - 卡片滑动模板，由 Ruchika Gupta 制作。
 - [UI 工具包](https://github.com/iampawan/Flutter-UI-Kit) - 一套有用的 UI 工具包，由 Pawan Kumar 制作。
 - [图书](https://github.com/putraxor/flutter-book-app) - 由 Ardiansyah Putra 制作的书架应用。
-- [漂亮的登录界面](https://github.com/huextrat/TheGorgeousLogin) `旧版 Dart` - 设计优美且流畅的登录模板，由 Hugo Extrat 制作。
 - [Liquid Pay 支付应用](https://github.com/longhoang2984/flutter_payment_app_ui) - 由 Long Hoang 制作的 Liquid Pay 应用概念。
-- [绘图应用](https://github.com/soupjake/drawapp) `旧版 Dart` - 示例绘图应用，展示如何允许用户在画布上绘图，并提供颜色选择器和画笔粗细调节器，由 Jake Gough 制作。
-- [入门套件](https://github.com/AkoWu101/flutter_starter_kit) `旧版 Dart` - App Store 实现，用于学习 Bloc、RxDart、Sqflite、Fluro 和 Dio，由 King Wu 制作。
 - [Feather](https://github.com/jhomlala/feather) - 美观的天气应用程序，包含 RxDart、Dio、BLoC、i18n、单元测试和小部件测试，由 Jakub Homlala 制作。
-- [克隆 UI 挑战](https://github.com/javico2609/flutter-challenges) `旧版 Dart` - 一系列有用的 UI 克隆，由 Javier González 制作。
-- [FlutterFoodybite](https://github.com/JideGuru/FlutterFoodybite) `旧版 Dart` - 优美的美食应用 UI 模板，由 JideGuru 制作。
 - [Flutter 示例](https://github.com/diegoveloper/flutter-samples) - 一系列优秀的 Flutter 示例，由 Diego Velásquez 制作。
 - [ActingWeb First_App](https://github.com/gregertw/actingweb_firstapp) - 初学者应用程序，包含用于团队开发的生产级应用程序的基本元素，由 Greger Wedel 制作。
 - [智能洗衣机](https://github.com/pawlik92/flutter_whirlpool) - 由 Tomasz Pawlikowski 制作的智能洗衣机 UI 挑战应用，采用 Box2D 物理引擎。
-- [美观的时间轴](https://github.com/JHBitencourt/beautiful_timelines) `旧版 Dart` - 一组美观的时间轴，由 Julio Bitencourt 制作。
 
 ### 客户端
 
@@ -377,13 +348,11 @@
 ### 机器学习
 
 - [google_mlkit_text_recognition](https://pub.dev/packages/google_mlkit_text_recognition) - 识别图片中的文字，使用前核对平台和语言模型。
-- [早期 MLKit](https://github.com/azihsoyn/flutter_mlkit) `旧版 Dart` - 原有 ML Kit 插件代码。
 - [m2cgen](https://github.com/BayesWitnesses/m2cgen) - CLI 工具可将 ML 模型转换为本地 Dart 代码，由 BayesWitnesses。
 
 ### 视觉识别
 
 - [ML Vision Camera Stream](https://github.com/rushio-consulting/flutter_camera_ml_vision) - 由 Aumard Jimmy 和 Santetis 制作的 ML Vision 相机流应用，可进行 QR 码、人脸等识别。
-- [Google Mobile Vision](https://github.com/edufolly/flutter_mobile_vision) `旧版 Dart` - 由 Eduardo Folly 制作的 Google Mobile Vision 库。
 
 #### Augmented Reality
 
@@ -401,17 +370,12 @@
 - [Location](https://github.com/Lyokone/flutterlocation) - 位置服务，提供位置，以及连续位置的回调，由 Lyokone 提供。
 - [battery_plus](https://pub.dev/packages/battery_plus) - 检查设备电量和充电状态。旧包 `battery` 已停用。
 - [connectivity_plus](https://pub.dev/packages/connectivity_plus) - 监听连接类型的变化，网络请求仍需处理超时和失败。
-- [proximity_plugin](https://pub.dev/packages/proximity_plugin) `旧版 Dart` - 接近传感器的历史实现。
-- [Geolocation](https://github.com/loup-v/geolocation) `旧版 Dart` - 功能齐全的地理定位插件，当前位置，位置更新，地理编码，地点等，由 Loup 提供。
 - [Local Notifications](https://github.com/MaikuB/flutter_local_notifications) - 用于显示本地通知的插件，由 Michael Bui 提供。
 - [device_calendar](https://pub.dev/packages/device_calendar) - 访问设备系统日历，读取或写入事件前先处理权限。
-- [Badger](https://github.com/g123k/flutter_app_badger) `已归档` - 提供更新 APP 启动图标上的小红点能力的插件，由 Edouard Marquez 提供。
 - [UDID](https://github.com/GigaDroid/flutter_udid) - Leon Kukuk 的设备标识插件，使用前核对平台限制。
 - [Downloader](https://github.com/hnvn/flutter_downloader) - 下载器，创建和管理下载任务，由 HungHD 提供。
 - [url_launcher](https://pub.dev/packages/url_launcher) - 交给系统打开网址、邮件或电话号码。
 - [flutter_inappwebview](https://pub.dev/packages/flutter_inappwebview) - Lorenzo Pichilli 的应用内网页浏览方案。
-- [AppAvailability](https://github.com/pichillilorenzo/flutter_appavailability) `旧版 Dart` - 列出，启动并检查已安装的应用，由 Lorenzo Pichilli 提供。
-- [Aeyrium Sensor](https://github.com/aeyrium/aeyrium-sensor) `旧版 Dart` - 一个插件，可以轻松访问 Android 和 iOS 设备上的 Pitch and Roll， Diego Velásquez 提供。
 - [file_picker](https://pub.dev/packages/file_picker) - 用系统文件选择器打开文件，检查平台和文件类型支持。
 - [VPN](https://github.com/X-dea/Flutter_VPN) - 访问 VPN 服务，由 Jason C.H。
 - [geolocator](https://pub.dev/packages/geolocator) - 查询定位服务状态、申请权限、读取设备位置。
@@ -426,7 +390,6 @@
 ### 蓝牙 / NFC / 信号灯
 
 - [Blue](https://github.com/pauldemarco/flutter_blue) - FlutterBlue 是 Flutter 的蓝牙插件，由 Paul DeMarco 提供。
-- [Beacons](https://github.com/loup-v/beacons) `旧版 Dart` - Flutter beacons 插件，由 Loup 提供。
 - [NFC Reader](https://github.com/dotintent/flutter-nfc-reader) - NFC 读取器，由 Matteo Crippa。
 - [Beacon broadcast](https://github.com/pszklarska/beacon_broadcast) - 将手机变成信标的库，由 Paulina Szklarska。
 - [Reactive Ble](https://github.com/PhilipsHue/flutter_reactive_ble) - 处理多个设备的 BLE 操作，由 Philips Hue。
@@ -439,11 +402,8 @@
 
 ### 服务
 
-- [Dialogflow](https://github.com/VictorRancesCode/flutter_dialogflow) `旧版 Dart` - 用于与 Dialogflow 轻松集成的插件，由 Victor Rances 开发。
-- [Intercom](https://pub.dev/packages/intercom) `旧版 Dart` - 将 Intercom 集成到你的应用程序中，由 Maido Kaara 开发。
+- [in_app_review](https://pub.dev/packages/in_app_review) - 在合适的时机请求系统评分。系统可能不弹窗，设置页的长期入口可用商店链接。[验收方法](docs/selection.md#应用评分)。
 - [OneSignal](https://github.com/OneSignal/OneSignal-Flutter-SDK) - 推送通知服务，由 OneSignal 开发。
-- [Place Dialog](https://github.com/pinkfish/flutter_places_dialog) `旧版 Dart` - 返回应用程序的地点的地点选择对话框，由 David Bennett 开发。
-- [App Rating](https://github.com/rodydavis/app_review) `已归档` `旧版 Dart` - 请求和撰写应用商店和 Google Play 的评论，由 Rody Davis 开发。
 
 ## 框架
 
@@ -460,18 +420,14 @@
 
 ### Redux / ELM / 依赖注入
 
-- [Built redux](https://github.com/davidmarne/flutter_built_redux) `旧版 Dart` - 自动订阅 Redux Store 的包。基于 Built 模式，由 David Marne 开发。
+- [get_it](https://pub.dev/packages/get_it) - 按类型查找服务实例。看[如何在测试中替换服务](docs/selection.md#服务注册和状态更新)，页面刷新另选状态方案。
 - [Redux.dart](https://github.com/fluttercommunity/redux.dart) - Redux 在 Dart 中的移植版本，包括一系列的中间件、Flutter 集成和时间旅行开发工具，由 John Ryan 和 Brian Egan 开发。
 - [Redux](https://github.com/brianegan/flutter_redux) - 与 redux.dart 配合使用的工具，可以轻松使用 Redux Store 构建 Widgets。
-- [Inject](https://github.com/google/inject.dart) `已归档` - 编译时依赖注入，由 Google 开发。
-- [Flux](https://github.com/google/flutter_flux) `已归档` `旧版 Dart` - Google 的 Flux 框架的实现。
-- [Fish](https://github.com/alibaba/fish-redux) `旧版 Dart` - 阿里巴巴的 Redux 实现。
 - [Async Redux](https://pub.dev/packages/async_redux) - 无需样板代码的 Redux。支持同步和异步的 reducer，由 Marcelo Glasberg 开发。
 
 ### Widgets
 
 - [Hooks](https://github.com/rrousselGit/flutter_hooks) - 小部件之间的高级代码共享，由 Remi Rousselet。
-- [Functional widget](https://github.com/rrousselGit/functional_widget) `已归档` - 代码生成器将小部件作为带有注释的函数编写，由 Remi Rousselet。
 
 ### 数据
 
@@ -486,13 +442,13 @@
 
 ### 动画
 
+- [flutter_animate](https://pub.dev/packages/flutter_animate) - 组合淡入、位移和延迟。[减少动效](docs/selection.md#引导页和动效)时直接显示最终状态。
 - [Sequence Animation](https://github.com/Norbert515/flutter_sequence_animation) - 由 Norbert Kozsir 开发的复合交错动画。
 - [SpinKit](https://github.com/jogboms/flutter_spinkit) - 由 Jeremiah Ogbomo 开发的动画加载指示器。
 - [Villains](https://github.com/Norbert515/flutter_villains) - 由 Norbert Kozsir 开发的页面过渡动画。
 - [AnimatedTextKit](https://github.com/aagarwal1012/Animated-Text-Kit) - 由 Ayush Agarwal 开发的一组酷炫文本动画。
 - [Drawing Animation](https://github.com/haucky/drawing_animation) - 基于 SVG 路径数据创建绘制线条动画，由 Carl Hauck 开发。
 - [Simple Animations](https://github.com/felixblaschke/simple_animations) - 由 Felix Blaschke 开发，轻松创建令人赞叹的自定义动画。
-- [Flutter-animation-set](https://github.com/YYFlutter/flutter-animation-set) `旧版 Dart` - 由 efoxTeam 开发，轻松构建动画集合。
 - [Staggered Animations](https://github.com/The-ring-io/flutter_staggered_animations) - 由 mobiten 开发，轻松为您的 ListView、GridView、Column 和 Row 添加交错动画。
 - [Animate Do](https://pub.dev/packages/animate_do) - 受 Animate.css 启发的动画包，由 Fernando Herrera 开发。
 - [Funvas](https://github.com/creativecreatorormaybenot/funvas) - 由 creativecreatorormaybenot 开发，创建有趣的基于时间的画布动画。
@@ -514,6 +470,8 @@
 - [Graphx](https://github.com/roipeker/graphx) - 受 Flash 启发，使绘图和动画变得极其简单，由 Roi Peker 开发。
 
 ### 游戏引擎
+
+[用 Bonfire 做一个有碰撞和交互的场景](docs/topics.md#游戏与跨端源码)。
 
 - [Flame](https://github.com/flame-engine/flame) - 极简主义的游戏引擎，由 Luan Nico 提供。
 - [SpriteWidget](https://github.com/spritewidget/spritewidget) - 用于构建复杂，高性能动画和2D 游戏的工具包，由 Viktor Lidholt 提供。
@@ -539,14 +497,15 @@
 ### 动画与交互
 
 - [History Of Everything](https://github.com/2d-inc/HistoryOfEverything) - 人类历史的动画垂直时间线，由 2D, Inc 开发。
-- [Developer Quest](https://github.com/2d-inc/developer_quest) `旧版 Dart` - 成为技术领导者，消灭虫子，由 2D, Inc 开发。
 - [AppFlowy](https://github.com/AppFlowy-IO/appflowy) - 开源的 Notion 替代方案。你对数据和自定义有绝对控制。使用 Flutter 和 Rust 构建，由 AppFlowy 团队 开发。
 
 ### 应用示例
 
+[StoryPad 的日记与附件](docs/apps.md#storypad) · [Table Habit 的离线打卡与同步](docs/apps.md#table-habit)
+
 读老项目时，可以先用[离线工具检查依赖](docs/migration.md#在真实项目里试一次)，再决定是否投入时间配置环境。
 
-- [flutter-go](https://github.com/alibaba/flutter-go) `旧版 Dart` - 阿里巴巴的中文组件示例，包含 `share`、`package_info` 等历史依赖。
+- [Openreads](https://github.com/mateusz-bak/openreads/tree/d3c5632db05746e4b843825ebab014ef94185efb/lib) - 阅读记录应用。按[新增一本书的调用顺序](docs/apps.md#openreads)阅读表单、状态和数据库。
 - [Meme Chat](https://github.com/efortuna/memechat) - 使用 Flutter 开发的聊天 App，该 App 用到了 Firebase，Google 登录，摄像头等。
 - [Flitter](https://github.com/dart-flitter/flitter) - 使用 Flutter 开发的 Gitter 客户端，该 App 用到了 Redux 与 Jaguar，由 Hadrien Lejard 和 Kevin Segaud 提供。
 - [Lime](https://github.com/fablue/lime-flutter) - 使用 Flutter 开发的 Lime 客户端。
@@ -554,25 +513,13 @@
 - [DroidKaigi2018-flutter](https://github.com/konifar/droidkaigi2018-flutter) - DroidKaigi 2018东京的非官方会议 App ，由 konifar 提供。
 - [Music Player](https://github.com/iampawan/Flutter-Music-Player) - 全功能音乐播放器 App，由 Pawan Kumar 提供。
 - [WhatTodo](https://github.com/burhanrashid52/WhatTodo) - Flutter 实现的的简单 Todo App，可以每天跟踪您的任务，由 Burhanuddin Rashid 提供。
-- [FlutterGram](https://github.com/mdanics/fluttergram) `旧版 Dart` - 使用 Firebase / Firestore 实现 Flutter 版的 Instagram App，由 MDanics 提供。
 - [BookSearch](https://github.com/Norbert515/BookSearch) - Flutter 实现的带有搜索功能的电子书，由 Norbert515提供。
 - [Cinematic](https://github.com/aaronoe/FlutterCinematic) - Flutter 实现的 Cinematic 客户端，由 Aaron Oertel 提供。
-- [Beer-Me-Up](https://github.com/benoitletondor/Beer-Me-Up) `已归档` - Flutter 实现啤酒日志 App，由 Benoit Letondor 提供。
 - [Trace](https://github.com/trentpiercy/trace) - 现代而强大的加密投资组合和市场资源管理器，由 Trent Piercy 提供。
-- [Taskist](https://github.com/huextrat/Taskist) `旧版 Dart` - Taskist 是任务管理的 ToDo List App，由 Hugo EXTRAT 提供。
 - [Tourism](https://github.com/bluemix/tourism-demo) - 基于 redux w / animations＆i18n 的旅游应用程序，由 blueMix 提供。
-- [Trinity Orientation @ Univ Toronto](https://github.com/matthewtory/trinity-orientation-2018) `已归档` - 多伦多大学迎新周，由 Matthew Tory 提供。
-- [Transform Widget](https://github.com/DrPaulT/flutter-engine-test) `旧版 Dart` - 图像小部件作为3D 游戏引擎精灵，由 Paul Thomas 提供。
-- [Deer](https://github.com/aleksanderwozniak/deer) `旧版 Dart` - 使用 BLoC 模式构建的简约 Todo Planner，由 Aleksander Woźniak 提供。
 - [TailorMade](https://github.com/jogboms/tailor_made) - 结合使用 ReBLoC 和 Firebase Cloud Store 和功能来管理时装设计师的日常工作，由 Jeremiah Ogbomo。
-- [Instory](https://github.com/InvertedX/instory) `已归档` `旧版 Dart` - 具有精美 UI 的 Instagram 故事下载器，由 Sarath 提供。
-- [Spacex-Go](https://github.com/jesusrp98/spacex-go) `旧版 Dart` - 简单但功能强大的开源 SpaceX 启动跟踪器，由 jesusrp98提供。
-- [Superhero Interaction](https://github.com/pinkeshdarji/SuperHeroInteraction) `旧版 Dart` - 酷超级英雄互动动画，由 Pinkesh Darji 提供。
-- [Reply](https://github.com/flschweiger/reply) `旧版 Dart` - “答复”材料设计案例研究，由 Frederik Schweiger 提供。
 - [Enigma](https://github.com/AmitJoki/Enigma) - 端到端加密的隐私聊天，由 AmitJoki。
-- [Chillify](https://github.com/KarimElghamry/chillify) `旧版 Dart` - 使用 Provider 和 Bloc 模式制作的精美音乐应用，由 Karim Elghamry 提供。
 - [Pokedex](https://github.com/hungps/flutter_pokedex) - Pokedex 应用程序具有精美的用户界面和流畅的动画，由 Hung Pham 提供。
-- [Timy Messenger](https://github.com/janoodleFTW/timy-messenger) `旧版 Dart` - 群发消息应用程序，重点是组织活动，由 Miguel Beltran 与 Franz Heinfling 提供。
 - [GitJournal](https://github.com/GitJournal/GitJournal) - 在 Git Repo 中记录数据，由 Vishesh Handa 提供。
 - [AuthPass](https://github.com/authpass/authpass) - 与手机和台式机兼容的 Keepass 密码管理器，由 hpoul 提供。
 - [Fwitter](https://github.com/TheAlphamerc/flutter_twitter_clone) - 使用 Firebase 解决方案的完整 Twitter 克隆，由 Sonu Sharma 提供。
@@ -580,6 +527,7 @@
 
 ## 实用工具
 
+- [melos](https://pub.dev/packages/melos) - 为多包仓库批量运行任务、管理版本。[和 pub workspace 怎么分工](docs/selection.md#多包仓库)。
 - [Flutter 依赖体检](tools/pubcheck/) - 在本机核对停用包和 Dart SDK 下限，可输出 JSON。
 - [json-to-dart](https://www.devio.org/io/tools/json-to-dart/) - JSON在线转Dart工具，支持空安全![ new](docs/assets/ico_new.gif)。请先去除示例中的敏感数据。
 - [Launcher Icons](https://github.com/fluttercommunity/flutter_launcher_icons) - 由 Mark O'Sullivan 和 Franz Silva 轻松生成应用程序的启动器图标。
@@ -587,11 +535,13 @@
 - [FVM](https://github.com/btwld/fvm) - 为不同项目选择和管理 Flutter SDK 版本。
 - [Environment Configuration](https://github.com/TatsuUkraine/dart_environment_config) - CLI 工具，用于为应用程序环境生成`.env`配置文件，由 TatsuUkraine 创建。
 - [Flutter Flavorizr](https://github.com/AngeloAvv/flutter_flavorizr) - CLI 实用工具，可在不到3分钟的时间内轻松为 Android 和 iOS 生成不同的应用程序风格，由 Angelo Cassano 创建。
-- [Fontify](https://github.com/westracer/fontify) `已归档` - CLI 工具，用于将 SVG 图标转换为 OTF 字体并生成适用于 Flutter 的类，由 Igor Kharakhordin 创建。
 - [FlutterGen](https://github.com/FlutterGen/flutter_gen) - 用于生成图像、字体、颜色等的资产代码的生成器，摆脱基于字符串的 API。
 - [Very Good Cli](https://github.com/VeryGoodOpenSource/very_good_cli) - Dart 的非常好的命令行界面工具，由 Very Good Ventures 创建。
 - [Flutter Sidekick](https://github.com/leoafarias/sidekick) - 简单的应用程序，使 Flutter 开发更加愉快，由 Leo Farias 创建。
-- [Dart Code Metrics](https://github.com/dart-code-checker/dart-code-metrics) `已归档` - 附加的代码度量标准检查工具，检查代码度量、反模式，并为 Dart 分析器提供额外的规则，由 Dart Code Checker 团队 创建。
+
+### 端到端测试
+
+- [patrol](https://pub.dev/packages/patrol/example) - 用真实系统弹窗测试 Flutter 的授权流程。[相册授权测试步骤](docs/selection.md#相册和权限)。
 
 ### VS Code
 
@@ -606,7 +556,6 @@
 
 ### 桌面应用
 
-- [Desktop Embedding](https://github.com/google/flutter-desktop-embedding) `已归档` - Google 提供的 Flutter 嵌入 API 的桌面实现。
 - [Golang Desktop Embedder](https://github.com/go-flutter-desktop/go-flutter) - Golang 桌面应用的 Flutter 嵌入器，由 Pierre Champion 开发。
 - [Native Shell](https://github.com/nativeshell/nativeshell) - Flutter 的实验性嵌入器，由 Matej Knopp 开发。
 - [Rust Desktop Embedder](https://github.com/flutter-rs/flutter-rs) - Rust 桌面应用的 Flutter 嵌入器，由 juju 开发。
