@@ -1,0 +1,11 @@
+name: old_travel_app
+environment:
+  sdk: '>=2.7.0 <3.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  connectivity: ^3.0.6
+  flutter_markdown: ^0.7.7
+  moor: ^4.6.1
+dev_dependencies:
+  moor_generator: ^4.6.0

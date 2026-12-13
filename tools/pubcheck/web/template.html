@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Flutter 依赖体检 · Awesome Flutter 中文精选</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;color:#142941;background:#f3f6fa;--blue:#0954c4;--line:#d8e1eb;--muted:#526781}
+body{max-width:1160px;margin:auto;padding:0 32px}
+nav,footer,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding:23px 0;border-bottom:1px solid var(--line);font-size:14px}
+nav b{display:inline-flex;align-items:center;gap:10px}
+nav b:before{content:"";display:inline-block;width:25px;height:24px;background:linear-gradient(135deg,#0b58bf 0 30%,transparent 30% 38%,#04a4c9 38% 62%,transparent 62% 70%,#0b58bf 70%);border-radius:5px}
+a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+h1,h2,p{margin:0}
+header{margin:28px 0 24px}
+h1{font-size:clamp(27px,4vw,40px);line-height:1.3;letter-spacing:-.03em;margin-bottom:6px}
+p,small,footer,summary{color:var(--muted)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:22px;align-items:start}
+section{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px;box-shadow:0 5px 16px #24385506}
+h2{font-size:18px}
+small,footer,summary{font-size:13px}
+button{font:inherit;font-size:14px;color:var(--blue);border:none;padding:5px 7px;cursor:pointer;background:transparent;border-radius:6px}
+button:hover{background:#eaf2ff}
+button.primary{color:white;background:var(--blue);padding:10px 20px;font-weight:600}
+button.primary:hover{background:#073e94}
+textarea,pre,code{font:14px/1.65 Consolas,"SFMono-Regular",monospace}
+textarea{display:block;margin:14px 0;width:100%;min-height:314px;padding:16px;background:#112840;color:#ecf5ff;border:0;border-radius:9px;resize:vertical;tab-size:2;caret-color:#79f4dc}
+textarea::placeholder{color:#b2c7d9}
+:focus-visible{outline:3px solid #1b8cef;outline-offset:3px}
+#sample{color:var(--blue);font-size:12px;font-weight:600}
+#stats{font-size:14px;margin-top:4px}
+.notice{background:#fff6e5;color:#774509;border-left:3px solid #da8610;padding:10px 13px;font-size:14px;margin-top:15px}
+.error{color:#922700;background:#fff3ef;border-color:#bd460b}
+article{border-top:1px solid var(--line);margin-top:13px;padding-top:12px}
+article p,#list>p{font-size:14px;margin-top:5px}
+code{overflow-wrap:anywhere;background:#e8f5f4;color:#00665d;font-weight:bold;padding:2px 4px;border-radius:4px}
+article code:first-child{background:transparent;font-weight:400;color:#344b64;padding-left:0}
+article small{display:block;font-family:monospace}
+aside{font-size:14px;margin:16px 0 0}
+footer{padding:20px 0;margin-top:22px;border-top:1px solid var(--line)}
+summary{cursor:pointer}
+details{margin-bottom:25px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:760px){body{padding:0 16px}main{grid-template-columns:1fr;gap:15px}section{padding:16px}textarea{font-size:13px;min-height:255px}nav{padding:15px 0}header{margin:20px 0}}
+</style>
+</head>
+<body>
+<nav aria-label="项目"><b>Awesome Flutter 中文精选</b><a href="https://github.com/crazycodeboy/awesome-flutter-cn" target="_blank" rel="noopener">在 GitHub 收藏项目 ↗</a></nav>
+<header>
+<h1>Flutter 依赖体检</h1>
+<p>粘贴 pubspec.yaml，查找 @@COUNT@@ 个已停用的包和 Dart 空安全风险。检查在本机完成，不上传、不保存。</p>
+</header>
+<main>
+<section>
+<div class="row"><h2><label for="source">pubspec.yaml</label></h2><button id="load">载入示例</button></div>
+<textarea id="source" aria-describedby="sample" placeholder="粘贴完整的 pubspec.yaml" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off">@@EXAMPLE@@</textarea>
+<div class="actions"><span id="sample">当前为示例</span><div><button id="clear">清空</button> <button id="run" class="primary">检查依赖</button></div></div>
+</section>
+<section aria-labelledby="heading" aria-live="polite" id="result" tabindex="-1">
+<div class="row"><h2 id="heading">检查结果</h2><small>规则更新于 @@DATE@@</small></div>
+<p id="stats"></p><div id="list"></div>
+</section>
+</main>
+<aside><p>仅按包名匹配，跳过 SDK、Git、路径和自定义源等声明。未命中也要验证版本、传递依赖和平台兼容性。</p></aside>
+<footer>
+<a href="https://github.com/crazycodeboy/awesome-flutter-cn/blob/master/docs/migration.md" target="_blank" rel="noopener">阅读迁移清单和验证步骤 ↗</a>
+<a href="https://github.com/crazycodeboy" target="_blank" rel="noopener">关注 CrazyCodeBoy 的开源更新 ↗</a>
+</footer>
+<details><summary>第三方许可</summary><pre lang="en">@@NOTICES@@</pre></details>
+<script>@@SCRIPT@@</script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const source = el('source'), list = el('list'), stats = el('stats');
+const example = source.value;
+function add(parent, tag, text, cls='') {
+  const item = document.createElement(tag);
+  item.className = cls;
+  item.textContent = text;
+  parent.append(item);
+  return item;
+}
+function reset(){
+  list.replaceChildren();
+  el('sample').textContent = source.value===example ? '当前为示例' : '本地检查';
+  el('heading').textContent = '检查结果';
+  stats.textContent = source.value.trim() ? '内容已变更，请重新检查。' : '请先粘贴文件内容或载入示例。';
+}
+function inspect(){
+  reset();
+  const r=JSON.parse(globalThis.inspectPubspec(source.value));
+  if(r.error){
+    stats.textContent = '';
+    add(list,'div',r.error,'notice error');
+    return;
+  }
+  el('heading').textContent = r.matches.length ? '发现 '+r.matches.length+' 个已停用的包' : '未命中内置的停用包';
+  stats.textContent = '核对 '+r.checked+' 个包名 · 跳过 '+r.skipped+' 个其他来源';
+  if(r.sdkWarning) add(list,'div',r.sdkWarning,'notice');
+  for (const m of r.matches) {
+    const row=add(list,'article','');
+    add(row,'small',m.section);
+    add(row,'code',m.package);
+    row.append(' → ');
+    add(row,'code',m.replacement);
+    add(row,'p',m.check);
+  }
+  if(!r.matches.length) add(list,'p','下一步可在项目中运行 flutter pub outdated，检查可解析的升级版本。');
+}
+source.addEventListener('input',reset);
+el('clear').onclick=()=>{source.value='';reset();source.focus()};
+el('load').onclick=()=>{source.value=example;inspect()};
+el('run').onclick=()=>{inspect();el('result').focus({preventScroll:true});el('result').scrollIntoView({block:'nearest'})};
+inspect();
+</script>
+</body>
+</html>
