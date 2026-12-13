@@ -13,7 +13,8 @@
 
 ## 保留首页横幅和徽标
 
-- 首页保留原版 Awesome Flutter 横幅。下方居中保留 StackOverflow、Repos、Items、Awesome、Say Thanks 五枚徽标的顺序与配色。Star 和关注维护者的入口单独展示。保留日历、Reply、历史时间线三张交互动图及出处。
+- 首页保留原版 Awesome Flutter 横幅。下方居中依次展示 StackOverflow、Repos、Items、Awesome 和蓝色 Follow @crazycodeboy。关注徽标显示动态关注人数，直达 [@crazycodeboy](https://github.com/crazycodeboy) 的主页，由读者点击 Follow 完成关注。
+- Star 徽标与中文标题并排，显示本仓库的动态 Star 数。Say Thanks 原图放在页尾致谢区，链接到本仓库的贡献者名单。保留日历、Reply、历史时间线三张交互动图及出处。
 - 调整版式或同步英文版时，核对图片文件、最终链接和手机端显示。统计过期时更新数字，图片或落地页失效时先修复入口。保留原图与署名，单独列明页头改动并提交维护者确认。
 - StackOverflow 和 Repos 显示 Flutter 问题量与相关 Dart 仓库搜索结果。Items 统计清单、专题、应用导读和历史区的资源入口，重复展示按位置计，排除署名、证据链接与站内导航。每次增删资源后重新核对数量。
 

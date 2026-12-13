@@ -7,17 +7,12 @@
   <a href="https://github.com/search?q=flutter+language%3Adart&amp;type=Repositories"><img alt="Repos" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fsearch%2Frepositories%3Fq%3Dflutter%2Blanguage%253Adart%26per_page%3D1&amp;query=%24.total_count&amp;label=Repos&amp;color=brightgreen"></a>
   <a href="#目录"><img alt="Items" src="https://img.shields.io/badge/Items-429-lightgrey.svg" title="429 处资源入口，包含教程选读、专题、源码导读与历史参考"></a>
   <a href="https://github.com/sindresorhus/awesome"><img alt="Awesome" src="docs/assets/awesome.svg"></a>
-  <a href="#致谢"><img alt="Say Thanks" src="docs/assets/say-thanks.svg"></a>
+  <a href="https://github.com/crazycodeboy" title="打开 @crazycodeboy 的 GitHub 主页，点击 Follow 关注我"><img alt="Follow @crazycodeboy" height="22" src="https://img.shields.io/github/followers/crazycodeboy?label=Follow%20%40crazycodeboy&amp;style=flat&amp;logo=github&amp;logoColor=white&amp;labelColor=07599E&amp;color=72CFFA"></a>
 </p>
 
 <p align="center">
-  <strong>Flutter 中文选型与实战</strong><br>
-  <a href="docs/selection.md">选型对比</a> · <a href="examples/streaming_chat/">AI 对话</a> · <a href="docs/migration.md">旧项目迁移</a> · <a href="docs/apps.md">源码导读</a> · <a href="#目录">全部资源</a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/crazycodeboy/awesome-flutter-cn" title="点 Star 收藏中文选型清单"><img alt="Star 收藏中文清单" src="https://img.shields.io/github/stars/crazycodeboy/awesome-flutter-cn?style=social"></a>
-  <a href="https://github.com/crazycodeboy" title="关注 CrazyCodeBoy 看新包实测和迁移案例"><img alt="关注 CrazyCodeBoy" src="https://img.shields.io/github/followers/crazycodeboy?label=Follow%20%40crazycodeboy&amp;style=social"></a>
+  <strong>Flutter 中文选型与实战</strong>&ensp;<a href="https://github.com/crazycodeboy/awesome-flutter-cn" title="在仓库顶部点 Star 收藏这份清单"><img alt="Star 收藏中文清单" align="middle" src="https://img.shields.io/github/stars/crazycodeboy/awesome-flutter-cn?label=%E2%98%85%20Star&amp;style=flat&amp;labelColor=253547&amp;color=FFD258"></a><br>
+  <a href="docs/selection.md">选型</a> · <a href="examples/streaming_chat/">AI 对话</a> · <a href="docs/migration.md">迁移</a> · <a href="docs/apps.md">源码导读</a> · <a href="#目录">目录</a>
 </p>
 
 <table>
@@ -35,7 +30,7 @@
   </tr>
 </table>
 
-点 **Star** 收藏这份选型清单。想看新包实测和旧项目迁移案例，欢迎[关注 CrazyCodeBoy](https://github.com/crazycodeboy)。
+想看新包实测和旧项目迁移案例？到 [@crazycodeboy 的主页](https://github.com/crazycodeboy) 点 **Follow**。在仓库顶部点 **Star** 收藏清单。
 
 # Awesome Flutter 中文精选
 
@@ -653,6 +648,8 @@
 ## 致谢
 
 中文清单由 [CrazyCodeBoy](https://github.com/crazycodeboy) 维护。感谢 [Solido/awesome-flutter](https://github.com/Solido/awesome-flutter) 提供原版横幅和早期目录，感谢 [BlueAquilae](https://twitter.com/BlueAquilae/status/1049315328835182592)、[Reply](docs/history.md#教程与完整应用) 和 [2Dimensions](https://github.com/2d-inc/HistoryOfEverything) 的交互演示，以及所有为中文清单[贡献内容的开发者](https://github.com/crazycodeboy/awesome-flutter-cn/graphs/contributors)。
+
+<a href="https://github.com/crazycodeboy/awesome-flutter-cn/graphs/contributors" title="查看这份清单的贡献者"><img alt="Say Thanks" src="docs/assets/say-thanks.svg"></a>
 
 [回到顶部](#) · [查看更新记录](https://github.com/crazycodeboy/awesome-flutter-cn/releases)
 

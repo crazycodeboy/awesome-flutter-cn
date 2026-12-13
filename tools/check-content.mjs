@@ -29,19 +29,38 @@ function requireText(text, ...items) {
   for (const item of items) assert(text.includes(item), '缺少维护者内容或链接已改变 ' + item);
 }
 
-const header = intro.split('</p>').slice(0, 4);
+const header = intro.split('</p>').slice(0, 3);
 assert(header[1], '原版横幅或徽标区缺失');
 const badges = [...header[1].matchAll(/<img\b[^>]*alt="([^"]+)"[^>]*>/g)];
-assert.deepEqual(badges.map(m => m[1]), ['StackOverflow', 'Repos', 'Items', 'Awesome', 'Say Thanks'],
-  '请保留原有五枚徽标及顺序');
+assert.deepEqual(badges.map(m => m[1]), ['StackOverflow', 'Repos', 'Items', 'Awesome', 'Follow @crazycodeboy'],
+  '请保留横幅下方五枚徽标及顺序');
 for (const [i, source] of [
-  'label=StackOverflow', 'label=Repos', 'badge/Items-', 'docs/assets/awesome.svg', 'docs/assets/say-thanks.svg'
+  'label=StackOverflow', 'label=Repos', 'badge/Items-', 'docs/assets/awesome.svg', 'github/followers/crazycodeboy?'
 ].entries()) requireText(badges[i][0], source);
 requireText(header[0], 'alt="Awesome Flutter 中文精选"', 'src="docs/assets/awesome-flutter.png"');
-requireText(header[1], 'href="https://github.com/sindresorhus/awesome"', 'href="#致谢"', 'href="#目录"',
+requireText(header[1], 'href="https://github.com/sindresorhus/awesome"', 'href="#目录"',
   'stackoverflow.com/questions/tagged/flutter', 'github.com/search?q=flutter+language%3Adart');
-requireText(intro, 'alt="Star 收藏中文清单"', 'github/stars/crazycodeboy/awesome-flutter-cn?',
-  'alt="关注 CrazyCodeBoy"', 'github/followers/crazycodeboy?', 'href="https://github.com/crazycodeboy"');
+const profile = 'https://github.com/crazycodeboy';
+const repository = profile + '/awesome-flutter-cn';
+function checkBadge(block, alt, destination, src) {
+  const links = [...block.matchAll(/<a\b[^>]*>\s*(<img\b[^>]*>)\s*<\/a>/g)]
+    .filter(m => m[1].includes('alt="' + alt + '"'));
+  assert.equal(links.length, 1, alt + ' 徽标缺失或重复');
+  const [, image] = links[0];
+  const href = links[0][0].split('>')[0].match(/\shref="([^"]+)"/)?.[1];
+  assert.equal(href, destination, alt + ' 必须直达指定页面');
+  const url = image.match(/\ssrc="([^"]+)"/)?.[1];
+  assert.equal(url?.split('?')[0], src, alt + ' 图片来源已改变');
+  return new URL(url.replaceAll('&amp;', '&'), repository);
+}
+const follow = checkBadge(header[1], 'Follow @crazycodeboy', profile,
+  'https://img.shields.io/github/followers/crazycodeboy');
+assert.equal(follow.searchParams.get('label'), 'Follow @crazycodeboy');
+assert.equal(intro.split('github/followers/').length, 2, '首页只展示一次关注徽标');
+checkBadge(header[2], 'Star 收藏中文清单', repository,
+  'https://img.shields.io/github/stars/crazycodeboy/awesome-flutter-cn');
+checkBadge(section('## 致谢', '## MIT Licensed'), 'Say Thanks',
+  repository + '/graphs/contributors', 'docs/assets/say-thanks.svg');
 requireText(section('### 演示', '### UI'), '1Xdsp92.gif', '/gif/reply.gif', '1_Start.gif');
 requireText(intro, '860708630', '187818932', 'src="docs/assets/flutter-china-develope-qrcode-0.jpg"',
   course(672, 5, 'github'));
@@ -79,4 +98,4 @@ for (const [file, digest] of [
   requireText(home, path);
   assert.equal(createHash('sha256').update(read(path)).digest('hex'), digest, '原图发生变化 ' + file);
 }
-console.log('已核对横幅、五枚徽标、Star 和关注入口、动图、文章、课程及来源参数、专栏、博客、工具、群号和原图。');
+console.log('已核对横幅、五枚徽标、关注和 Star 入口、页尾致谢、动图、文章、课程及来源参数、专栏、博客、工具、群号和原图。');
