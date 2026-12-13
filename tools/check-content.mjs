@@ -54,9 +54,10 @@ function checkBadge(block, alt, destination, src) {
   return new URL(url.replaceAll('&amp;', '&'), repository);
 }
 checkBadge(banner, 'Awesome Flutter 中文精选', repository, 'docs/assets/awesome-flutter.png');
-requireText(banner, '<a href="' + profile + '">@crazycodeboy</a> 维护');
-assert.deepEqual([...banner.matchAll(/\shref="([^"]+)"/g)].map(m => m[1]), [repository, profile],
-  '横幅和署名只链接本仓库与维护者主页');
+assert.equal(banner.replace(/<[^>]+>/g, '').trim(), 'Flutter 选型与实战',
+  '横幅下只保留标题，作者主页入口使用 Follow 徽标');
+assert.deepEqual([...banner.matchAll(/\shref="([^"]+)"/g)].map(m => m[1]), [repository],
+  '横幅只链接本仓库');
 const column = '## CrazyCodeBoy 的 Flutter 实战笔记';
 const report = section('## Flutter 依赖体检', column);
 requireText(report, '<details>', '<summary>', '</summary>', '</details>',
@@ -124,4 +125,4 @@ for (const [file, digest] of [
   requireText(home, path);
   assert.equal(createHash('sha256').update(read(path)).digest('hex'), digest, '原图发生变化 ' + file);
 }
-console.log('已核对作者署名、体检示例、实战笔记、横幅、三枚徽标、排名、页尾致谢、动图、文章、课程及来源参数、专栏、博客、工具、群号和原图。');
+console.log('已核对首页标题、体检示例、实战笔记、横幅、三枚徽标、排名、页尾致谢、动图、文章、课程及来源参数、专栏、博客、工具、群号和原图。');
