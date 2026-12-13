@@ -13,10 +13,12 @@
 
 ## 保留首页横幅和徽标
 
-- 首页保留原版 Awesome Flutter 横幅。下方居中依次展示 StackOverflow、Repos、Items、Awesome 和蓝色 Follow @crazycodeboy。关注徽标显示动态关注人数，直达 [@crazycodeboy](https://github.com/crazycodeboy) 的主页，由读者点击 Follow 完成关注。
-- Star 徽标与中文标题并排，显示本仓库的动态 Star 数。Say Thanks 原图放在页尾致谢区，链接到本仓库的贡献者名单。保留日历、Reply、历史时间线三张交互动图及出处。
+- 首页保留原版 Awesome Flutter 横幅。下方只放三枚徽标，居中依次为 Awesome、Follow 和 Star。Awesome 用 `<picture>` 展示原图，不加链接。同步上游时不再引入 StackOverflow、Repos、Items。
+- 横幅、徽标和荣誉标记只允许链接到[本仓库](https://github.com/crazycodeboy/awesome-flutter-cn)内的页面、页内锚点或 [@crazycodeboy 的 GitHub 主页](https://github.com/crazycodeboy)。横幅和 Star 打开本仓库首页，Follow 打开个人主页。窄屏可缩短 Follow 的文字，保留动态计数和跳转目标。
+- Say Thanks 原图放在页尾致谢区，链接到本仓库的贡献者名单。保留日历、Reply、历史时间线三张交互动图及出处。
 - 调整版式或同步英文版时，核对图片文件、最终链接和手机端显示。统计过期时更新数字，图片或落地页失效时先修复入口。保留原图与署名，单独列明页头改动并提交维护者确认。
-- StackOverflow 和 Repos 显示 Flutter 问题量与相关 Dart 仓库搜索结果。Items 统计清单、专题、应用导读和历史区的资源入口，重复展示按位置计，排除署名、证据链接与站内导航。每次增删资源后重新核对数量。
+- 社区收录和推荐须能追溯到本仓库。话题排名注明日期、话题和排序方式，更新时一并核对首屏和[排名记录](README.md#社区收录与排名)。避免将话题排名写成官方奖项，或借用维护者个人、英文上游和同名项目的荣誉。
+- 维护资源清单时仍按清单、专题、应用导读和历史区的资源入口统计，重复展示按位置计，排除署名、证据链接与站内导航。
 
 ## 收录时看什么
 

@@ -1,17 +1,20 @@
 <p align="center">
-  <a href="https://flutter.dev/"><img src="docs/assets/awesome-flutter.png" alt="Awesome Flutter 中文精选" width="850"></a>
+  <a href="https://github.com/crazycodeboy/awesome-flutter-cn"><img src="docs/assets/awesome-flutter.png" alt="Awesome Flutter 中文精选" width="850"></a>
 </p>
 
 <p align="center">
-  <a href="https://stackoverflow.com/questions/tagged/flutter?sort=votes"><img alt="StackOverflow" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.stackexchange.com%2F2.3%2Ftags%2Fflutter%2Finfo%3Fsite%3Dstackoverflow&amp;query=%24.items%5B0%5D.count&amp;label=StackOverflow&amp;color=orange"></a>
-  <a href="https://github.com/search?q=flutter+language%3Adart&amp;type=Repositories"><img alt="Repos" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fsearch%2Frepositories%3Fq%3Dflutter%2Blanguage%253Adart%26per_page%3D1&amp;query=%24.total_count&amp;label=Repos&amp;color=brightgreen"></a>
-  <a href="#目录"><img alt="Items" src="https://img.shields.io/badge/Items-429-lightgrey.svg" title="429 处资源入口，包含教程选读、专题、源码导读与历史参考"></a>
-  <a href="https://github.com/sindresorhus/awesome"><img alt="Awesome" src="docs/assets/awesome.svg"></a>
-  <a href="https://github.com/crazycodeboy" title="打开 @crazycodeboy 的 GitHub 主页，点击 Follow 关注我"><img alt="Follow @crazycodeboy" height="22" src="https://img.shields.io/github/followers/crazycodeboy?label=Follow%20%40crazycodeboy&amp;style=flat&amp;logo=github&amp;logoColor=white&amp;labelColor=07599E&amp;color=72CFFA"></a>
+  <picture><img alt="Awesome" src="docs/assets/awesome.svg"></picture>
+  <a href="https://github.com/crazycodeboy" title="打开 @crazycodeboy 的 GitHub 主页，点击 Follow 关注我"><picture>
+    <source media="(max-width: 350px)" srcset="https://img.shields.io/github/followers/crazycodeboy?label=Follow&amp;style=flat&amp;labelColor=07599E&amp;color=72CFFA">
+    <source media="(max-width: 460px)" srcset="https://img.shields.io/github/followers/crazycodeboy?label=Follow&amp;style=flat&amp;logo=github&amp;logoColor=white&amp;labelColor=07599E&amp;color=72CFFA">
+    <img alt="Follow @crazycodeboy" src="https://img.shields.io/github/followers/crazycodeboy?label=Follow%20%40crazycodeboy&amp;style=flat&amp;logo=github&amp;logoColor=white&amp;labelColor=07599E&amp;color=72CFFA">
+  </picture></a>
+  <a href="https://github.com/crazycodeboy/awesome-flutter-cn" title="在仓库顶部点 Star 收藏这份清单"><img alt="Star 收藏中文清单" src="https://img.shields.io/github/stars/crazycodeboy/awesome-flutter-cn?label=%E2%98%85%20Star&amp;style=flat&amp;labelColor=253547&amp;color=FFD258"></a><br>
+  <sub>🥇 <strong>flutter-tutorial</strong> 话题 <a href="#社区收录与排名" title="查看 GitHub 话题排名和社区收录">Star 第 1 名</a> · 2026-12-13</sub>
 </p>
 
 <p align="center">
-  <strong>Flutter 中文选型与实战</strong>&ensp;<a href="https://github.com/crazycodeboy/awesome-flutter-cn" title="在仓库顶部点 Star 收藏这份清单"><img alt="Star 收藏中文清单" align="middle" src="https://img.shields.io/github/stars/crazycodeboy/awesome-flutter-cn?label=%E2%98%85%20Star&amp;style=flat&amp;labelColor=253547&amp;color=FFD258"></a><br>
+  <strong>Flutter 中文选型与实战</strong><br>
   <a href="docs/selection.md">选型</a> · <a href="examples/streaming_chat/">AI 对话</a> · <a href="docs/migration.md">迁移</a> · <a href="docs/apps.md">源码导读</a> · <a href="#目录">目录</a>
 </p>
 
@@ -644,6 +647,24 @@
 - [Flutter 社区](https://flutter.dev/community) · [Flutter Community 插件](https://github.com/fluttercommunity) · [OpenFlutter](https://github.com/OpenFlutter) · [r/FlutterDev](https://www.reddit.com/r/FlutterDev/)
 - Flutter 中国开发者 QQ 交流群，1 群 `860708630`，2 群 `187818932`。[查看原群二维码](#开发者交流群)。
 - 遇到失效链接、过时依赖或推广跳转，请[报告问题](https://github.com/crazycodeboy/awesome-flutter-cn/issues/new)。推荐资源前请先读[投稿规则](CONTRIBUTING.md)。
+
+## 社区收录与排名
+
+2026 年 12 月 13 日，本仓库有 **3,826 个 Star**。以下排名来自当天的 GitHub 话题页，按 Star 数从高到低排列。
+
+| GitHub 话题 | 排名 | 仓库数 |
+| --- | ---: | ---: |
+| flutter-tutorial | **第 1 名** | 76 |
+| flutter-navigation | **第 1 名** | 58 |
+| flutter-components | **第 1 名** | 27 |
+| flutter-plugins | 第 2 名 | 78 |
+| flutter-app | 第 8 名 | 5,682 |
+
+- 开源应用 `CoderTitan/mahuaPet` 在「学习资料和项目」中推荐了这份中文清单。
+- Ecosyste.ms 的 Awesome 开源资源索引收录了本仓库。
+- 2026 年 9 月 14 日至 20 日，本仓库连续 **7 天**进入第三方平台 GitTrend 的每日趋势榜。
+
+[回到顶部](#)
 
 ## 致谢
 
