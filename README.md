@@ -20,11 +20,20 @@
   <a href="https://github.com/crazycodeboy" title="关注 CrazyCodeBoy 看新包实测和迁移案例"><img alt="关注 CrazyCodeBoy" src="https://img.shields.io/github/followers/crazycodeboy?label=Follow%20%40crazycodeboy&amp;style=social"></a>
 </p>
 
-| 试用 | 带着问题试一遍 |
-| --- | --- |
-| [对话](examples/streaming_chat/) | **AI 断线重试会发两遍吗？** 运行示例，点「模拟断线」再点「重试」。本地模拟回复，无需密钥。 |
-| [查包](https://github.com/crazycodeboy/awesome-flutter-cn/releases/download/v2026.12.13/flutter-pubcheck.html) | **旧项目用了哪些停用包？** 下载后用浏览器打开，粘贴 `pubspec.yaml`，离线检查 12 个停用包和 Dart 下限。 |
-| [选图](docs/selection.md#相册和权限) | **换头像要读整个相册吗？** 对比系统选图和自建图库，试试只允许访问一张照片。 |
+<table>
+  <tr>
+    <td width="100" align="center"><a href="examples/streaming_chat/"><strong>AI 对话</strong></a></td>
+    <td><strong>断线重试会发两遍吗？</strong> 运行示例，点「模拟断线」再点「重试」。本地模拟回复，无需密钥。</td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://github.com/crazycodeboy/awesome-flutter-cn/releases/download/v2026.12.13/flutter-pubcheck.html"><strong>依赖体检</strong></a></td>
+    <td><strong>旧项目用了哪些停用包？</strong> 下载后用浏览器打开，粘贴 <code>pubspec.yaml</code>，离线检查 12 个停用包和 Dart 下限。</td>
+  </tr>
+  <tr>
+    <td align="center"><a href="docs/selection.md#相册和权限"><strong>相册选型</strong></a></td>
+    <td><strong>换头像要读整个相册吗？</strong> 对比系统选图和自建图库，试试只允许访问一张照片。</td>
+  </tr>
+</table>
 
 点 **Star** 收藏这份选型清单。想看新包实测和旧项目迁移案例，欢迎[关注 CrazyCodeBoy](https://github.com/crazycodeboy)。
 
