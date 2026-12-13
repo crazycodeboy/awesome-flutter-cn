@@ -1,0 +1,55 @@
+# 旧 Flutter 项目的依赖还能用吗？
+
+[下载离线检查页](https://github.com/crazycodeboy/awesome-flutter-cn/releases/download/v2026.12.13/flutter-pubcheck.html) · [命令行与源码](../tools/pubcheck/) · [返回目录](../README.md)
+
+接手老项目时，先看项目声明的 Dart 下限，再找停止维护的依赖。把 `pubspec.yaml` 粘贴到下载好的 HTML 里就能检查。无需安装 Flutter。检查过程不上传文件，也不会改项目。
+
+![离线检查页的示例结果，列出四组替代包和一个 SDK 提示](pubcheck.png)
+
+## 在真实项目里试一次
+
+打开下表任一固定提交的 `pubspec.yaml`，点击 GitHub 的 **Raw**，复制全文。清空检查页中的示例，粘贴后点「检查依赖」。下面是用同一套规则读取原文件的结果。
+
+| 项目与文件 | 命中的停用包 | 先检查什么 |
+| --- | --- | --- |
+| [阿里巴巴 flutter-go](https://github.com/alibaba/flutter-go/blob/a41b2124278e9f17d222ec1cea2ace3042be03f7/pubspec.yaml) | `share`、`package_info` | Dart 下限为 2.1，先评估空安全迁移，再测分享与版本展示 |
+| [Taskist](https://github.com/huextrat/Taskist/blob/032d2ed54f196da216d77efcb4f17d9b1c989b08/pubspec.yaml) | `share`、`connectivity` | 两个都在 `dev_dependencies`。先查业务代码里是否也有导入 |
+| [Spacex-Go](https://github.com/jesusrp98/spacex-go/blob/e797faead94125b1aee0ee750c9b0be53bac1d0d/pubspec.yaml) | `flutter_markdown` | 找一条带链接和代码块的内容，留好迁移前截图 |
+
+以上结果只描述表中提交的依赖声明。未运行这些 App，也没有验证替换后能否通过各平台构建。
+
+## 怎么判断 SDK 下限
+
+- `>=2.1.0 <3.0.0` 的下限早于 Dart 2.12，需要先评估空安全迁移。只抬高版本号可能会把问题留给编译器。
+- `>=2.12.0 <3.0.0` 是另一个情况。满足空安全条件时，Dart 3 的 pub 对这样的上限有兼容处理。不要只凭 `<3.0.0` 判定项目无法升级。详见 [Dart 3 迁移指南](https://dart.dev/resources/dart-3-migration)。
+- 只检查包名和 SDK 下限会漏掉平台最低版本、传递依赖和原生构建配置。即使没有命中，也要在自己的工具链上验证。
+
+## 12 组停用包迁移清单
+
+2026-12-13 逐项核对 pub.dev 的 `isDiscontinued` 和 `replacedBy`。左侧链接可查原包的停用标记，右侧可查替代包的用法和发布记录。替代包可能有不同的 API、最低 SDK 和平台要求。
+
+| 旧包 | pub.dev 建议的替代包 | 迁移后最容易漏掉的测试 |
+| --- | --- | --- |
+| [battery](https://pub.dev/packages/battery) | [battery_plus](https://pub.dev/packages/battery_plus) | 接通和拔掉电源，观察电量和状态事件 |
+| [connectivity](https://pub.dev/packages/connectivity) | [connectivity_plus](https://pub.dev/packages/connectivity_plus) | 多种连接并存、连上 Wi-Fi 却无法访问服务器 |
+| [device_info](https://pub.dev/packages/device_info) | [device_info_plus](https://pub.dev/packages/device_info_plus) | 各平台字段差异、缺失字段的展示 |
+| [package_info](https://pub.dev/packages/package_info) | [package_info_plus](https://pub.dev/packages/package_info_plus) | 发布包的版本号和构建号 |
+| [share](https://pub.dev/packages/share) | [share_plus](https://pub.dev/packages/share_plus) | 文本、文件、取消分享和平板弹窗位置 |
+| [sensors](https://pub.dev/packages/sensors) | [sensors_plus](https://pub.dev/packages/sensors_plus) | 采样间隔、单位、退出页面后停止订阅 |
+| [android_alarm_manager](https://pub.dev/packages/android_alarm_manager) | [android_alarm_manager_plus](https://pub.dev/packages/android_alarm_manager_plus) | 后台回调和精确闹钟权限被拒的情况 |
+| [firebase_admob](https://pub.dev/packages/firebase_admob) | [google_mobile_ads](https://pub.dev/packages/google_mobile_ads) | 用测试广告单元检查加载、失败和释放 |
+| [flutter_markdown](https://pub.dev/packages/flutter_markdown) | [flutter_markdown_plus](https://pub.dev/packages/flutter_markdown_plus) | 代码块、表格、可点击链接的渲染 |
+| [moor](https://pub.dev/packages/moor) | [drift](https://pub.dev/packages/drift) | 用旧数据库副本验证升级和读取 |
+| [moor_generator](https://pub.dev/packages/moor_generator) | [drift_dev](https://pub.dev/packages/drift_dev) | 与运行时一起升级并检查生成文件的差异 |
+| [moor_flutter](https://pub.dev/packages/moor_flutter) | [drift_sqflite](https://pub.dev/packages/drift_sqflite) | 沿用 sqflite 后端时检查路径，防止打开空库 |
+
+最后三项建议一起检查。`drift_sqflite` 主要面向从 `moor_flutter` 迁出的项目，新项目请先看 [Drift 的存储方案说明](https://pub.dev/packages/drift_sqflite)。
+
+## 从检查到上线
+
+1. 先保存当前代码、锁文件和关键界面截图。在独立分支记录 `flutter --version`，再看 `flutter pub outdated`。重点看当前约束下可升级的版本和调整约束后可解析的版本，参见 [pub outdated](https://dart.dev/tools/pub/cmd/pub-outdated)。
+2. 如果依赖解析已经失败，先从第一条约束冲突入手。每次处理一组相关包，查新包的安装说明和更新记录，修改导入与调用处。
+3. 在目标工程运行 `flutter pub get`、`flutter analyze`、`flutter test`。检查锁文件差异，在实际支持的平台构建发布包，并逐项执行表中测试。
+4. 先拿旧数据副本做升级演练，再验证从旧版本覆盖安装。数据库迁移还要验证备份恢复，单独回退应用代码可能读不了新数据。
+
+发现替代包变更或遗漏？[提交线索](https://github.com/crazycodeboy/awesome-flutter-cn/issues/new)，请给出公开包名、pub.dev 链接和可复现的最小片段。请隐去内部仓库地址与凭据。
