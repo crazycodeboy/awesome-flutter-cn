@@ -11,7 +11,9 @@
     <img alt="Follow @crazycodeboy" src="https://img.shields.io/github/followers/crazycodeboy?label=Follow%20%40crazycodeboy&amp;style=flat&amp;logo=github&amp;logoColor=white&amp;labelColor=07599E&amp;color=72CFFA">
   </picture></a>
   <a href="https://github.com/crazycodeboy/awesome-flutter-cn" title="在仓库顶部点 Star 收藏这份清单"><img alt="Star 收藏中文清单" src="https://img.shields.io/github/stars/crazycodeboy/awesome-flutter-cn?label=%E2%98%85%20Star&amp;style=flat&amp;labelColor=253547&amp;color=FFD258"></a><br>
-  <sub>🥇 <strong>flutter-tutorial</strong> 话题 <a href="#社区收录与排名" title="查看 GitHub 话题排名和社区收录">Star 第 1 名</a> · 2026-12-13</sub>
+  <strong>🏆 GitHub Flutter 社区排名</strong><br>
+  <sub>🥇&nbsp;Tutorial&ensp;·&ensp;🥇&nbsp;Navigation&ensp;·&ensp;🥇&nbsp;Components</sub><br>
+  <sub>2026-12-13 · 话题内按 Star 排序 · <a href="#社区收录与排名" title="查看 GitHub 话题排名和社区收录">社区收录与排名</a></sub>
 </p>
 
 <p align="center">
