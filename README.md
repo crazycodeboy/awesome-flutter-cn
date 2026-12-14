@@ -19,6 +19,8 @@
   <a href="#flutter-依赖体检">依赖体检</a> · <a href="docs/field-notes.md">实战笔记</a> · <a href="docs/selection.md">选型</a> · <a href="docs/apps.md">源码导读</a> · <a href="#目录">目录</a>
 </p>
 
+> 🤖 **用 Claude Code / Cursor / Codex 写 Flutter？** 欢迎试用我开源的 **[awesome-mobile-agent-skills](https://github.com/crazycodeboy/awesome-mobile-agent-skills)**（含 `flutter-dep-doctor` 废弃包体检、`audit-dart-perf` 卡顿扫描与双商店提审预检：`npx skills add crazycodeboy/awesome-mobile-agent-skills`）。
+
 ## Flutter 依赖体检
 
 **接手旧项目，哪些包要先换？** [下载离线版](https://github.com/crazycodeboy/awesome-flutter-cn/releases/download/v2026.12.13/flutter-pubcheck.html)，用浏览器打开，粘贴 `pubspec.yaml`，检查 12 个已知停用包和 Dart 版本下限。全程离线，无需安装 Flutter。
