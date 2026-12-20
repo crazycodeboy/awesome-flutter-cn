@@ -591,6 +591,7 @@
 - [AuthPass](https://github.com/authpass/authpass) - 与手机和台式机兼容的 Keepass 密码管理器，由 hpoul 提供。
 - [Fwitter](https://github.com/TheAlphamerc/flutter_twitter_clone) - 使用 Firebase 解决方案的完整 Twitter 克隆，由 Sonu Sharma 提供。
 - [Harpy](https://github.com/robertodoering/harpy) - 由 Roberto Doering 开发的功能丰富的 Twitter 客户端。
+- [DoodHisaab](https://github.com/kinverylong-ai/doodhisaab) - 离线优先的 Flutter 乳品配送与收款台账应用（Riverpod + `sqflite` + `go_router` + `workmanager` 每日本地备份与 CSV 导出），面向弱网与低配置 Android 设备，由 [kinverylong-ai](https://github.com/kinverylong-ai) 开发。
 
 ## 实用工具
 
