@@ -605,6 +605,7 @@
 - [FlutterGen](https://github.com/FlutterGen/flutter_gen) - 用于生成图像、字体、颜色等的资产代码的生成器，摆脱基于字符串的 API。
 - [Very Good Cli](https://github.com/VeryGoodOpenSource/very_good_cli) - Dart 的非常好的命令行界面工具，由 Very Good Ventures 创建。
 - [Flutter Sidekick](https://github.com/leoafarias/sidekick) - 简单的应用程序，使 Flutter 开发更加愉快，由 Leo Farias 创建。
+- [DroidXRay](https://github.com/XueHua-s/DroidXRay/blob/13d2d2d5370c0dd82c0f38a58343560a0a498f5a/docs/cross-platform.zh-CN.md#flutter-322) - 开源 Android 进程内浏览器调试台（113 KB）与 AI MCP 服务，支持免 Root 查改 Flutter Android 的 `sqflite` 数据库并一键导出 `.db`、读写 `FlutterSharedPreferences`/MMKV、投射真机 `FlutterSurfaceView` 画面并通过 `MethodChannel` 暴露自定义状态，`profile`/`release` 空壳增量 `< 2 KB`（[免连真机在线试玩](https://droidxray.pages.dev/demo/?lang=zh-CN)）。
 
 ### 端到端测试
 
