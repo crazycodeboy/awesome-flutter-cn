@@ -517,6 +517,7 @@
 - [Staggered Animations](https://github.com/The-ring-io/flutter_staggered_animations) - 由 mobiten 开发，轻松为您的 ListView、GridView、Column 和 Row 添加交错动画。
 - [Animate Do](https://pub.dev/packages/animate_do) - 受 Animate.css 启发的动画包，由 Fernando Herrera 开发。
 - [Funvas](https://github.com/creativecreatorormaybenot/funvas) - 由 creativecreatorormaybenot 开发，创建有趣的基于时间的画布动画。
+- [svg_animate](https://pub.dev/packages/svg_animate) - 声明式 SVG 动画：播放 SMIL 和 CSS 关键帧动画，与 flutter_svg 的 SvgPicture 即插即用配合，由 Ivan Chernoknizhnikov 开发。
 
 ### Web
 
