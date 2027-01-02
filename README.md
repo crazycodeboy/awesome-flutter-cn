@@ -559,6 +559,8 @@
 
 ## 开源App
 
+- [GitApps](https://github.com/lhjyxy/GitApps) - 面向全球用户的 Android 开源应用商店：全球多语言、用母语搜外语应用、全界面自动翻译、下载安装更新一条龙，大陆直连可用，由 lhjyxy 开发。
+
 - [It's All Widgets · 开源应用](https://itsallwidgets.com/open-source) - 按应用场景找可读源码的项目。复用前先核对具体仓库的许可和依赖。
 
 ### 动画与交互
